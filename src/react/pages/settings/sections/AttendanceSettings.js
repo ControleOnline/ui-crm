@@ -1,6 +1,7 @@
 /*
  * @agents One kind of request (support / relationship): who attends first (AI by default, or a person),
- * the AI's name (the AI is a person of the company, e.g. "Tião IA") and the welcome message sent in
+ * the AI's name (the AI is a person of the company; empty = the company's trade name, app-community#1771)
+ * and the welcome message sent in
  * its name. Saved with PUT /tickets/settings {attendance: {[type]: {first, ai_name, welcome}}}.
  */
 import React, {useEffect, useState} from 'react';
@@ -37,7 +38,7 @@ export default function AttendanceSettings({type, value, onSave, palette, styles
         <Choice key={o.value} palette={palette} active={(value?.first || 'ai') === o.value} label={o.label} onPress={() => onSave({[type]: {first: o.value}})} />
       ))}
       <Text style={[styles.sectionTitle, {marginTop: 8}]}>Nome da IA</Text>
-      <TextInput style={input} value={name} onChangeText={setName} maxLength={60} placeholder="Ex.: Tião IA" placeholderTextColor={palette.inputPlaceholderText || palette.textMuted} />
+      <TextInput style={input} value={name} onChangeText={setName} maxLength={60} placeholder="Vazio = nome fantasia da empresa" placeholderTextColor={palette.inputPlaceholderText || palette.textMuted} />
       <Text style={styles.sectionTitle}>Mensagem de boas-vindas</Text>
       <TextInput
         style={[input, {minHeight: 70, textAlignVertical: 'top'}]}

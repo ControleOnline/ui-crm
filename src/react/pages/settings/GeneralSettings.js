@@ -32,6 +32,7 @@ import ShopSettingsSection from './sections/shop/ShopSettingsSection';
 import LogSection from './sections/LogSection';
 import MaintenanceSection from './sections/MaintenanceSection';
 import AiDefaultSection from './sections/AiDefaultSection';
+import AiInstructionsSection from './sections/AiInstructionsSection';
 import TicketSettingsSection from './sections/TicketSettingsSection';
 
 const MAIN_COMPANY_ONLY_TABS = new Set(['shop']);
@@ -107,6 +108,13 @@ const SETTINGS_TABS = [
     icon: 'chat',
     stores: ['configs'],
     Component: AiDefaultSection,
+  },
+  {
+    key: 'ai-instructions',
+    label: 'Instruções da IA',
+    icon: 'description',
+    stores: ['configs'],
+    Component: AiInstructionsSection,
   },
   {
     key: 'tickets',
