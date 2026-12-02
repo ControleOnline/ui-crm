@@ -36,9 +36,10 @@ export const makeTicketStyles = p =>
     // view switch (kanban / list) and list view, app-community#1774
     viewToggle: {flexDirection: 'row', gap: 4},
     viewBtn: {borderWidth: 1, borderColor: p.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: p.panel},
-    viewBtnActive: {borderColor: p.chipActive, backgroundColor: p.chipActive},
+    // Active = outlined + bold: readable in any company theme (chipActiveText can lack contrast).
+    viewBtnActive: {borderColor: p.chipActive, borderWidth: 2},
     viewBtnText: {color: p.text, fontSize: 12, fontWeight: '600'},
-    viewBtnTextActive: {color: p.chipActiveText},
+    viewBtnTextActive: {color: p.text, fontWeight: '800'},
     listWrap: {flex: 1},
     stageBar: {flexGrow: 0, borderBottomWidth: 1, borderBottomColor: p.border},
     stageBarContent: {padding: 8, gap: 6},
