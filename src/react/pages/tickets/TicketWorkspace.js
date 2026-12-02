@@ -142,6 +142,8 @@ export default function TicketWorkspace({taskId, extra = null}) {
   if (!task && !loading) return <Text style={{color: palette.muted, padding: 24}}>Solicitação não encontrada.</Text>;
 
   const channel = CHANNELS[conversationChannel(task)] || '';
+  // Declared before the header, which shows the tab counters.
+  const threads = splitThreads(messages);
   const btn = active => ({
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -217,7 +219,6 @@ export default function TicketWorkspace({taskId, extra = null}) {
     </View>
   ) : null;
 
-  const threads = splitThreads(messages);
 
   return (
     <View style={{flex: 1, minHeight: 0}}>
