@@ -90,8 +90,21 @@ const listRows = (columns, columnKey = '') => {
   return rows.sort((a, b) => new Date(b.task.alterDate || 0).getTime() - new Date(a.task.alterDate || 0).getTime());
 };
 
+const toItems = res => {
+  const items = res?.member || res?.['hydra:member'] || res || [];
+  return Array.isArray(items) ? items : [];
+};
+
+/** "Proposta #12" / "Contrato #13" from the contract model's context. */
+const contractLabel = contract => {
+  const context = contract?.contractModel?.context;
+  return `${context === 'proposal' ? 'Proposta' : 'Contrato'} #${idOf(contract) || ''}`.trim();
+};
+
 module.exports = {
   VIEWS,
+  contractLabel,
+  toItems,
   listRows,
   normalizeView,
   viewStorageKey,
