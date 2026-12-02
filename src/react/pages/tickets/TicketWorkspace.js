@@ -2,7 +2,7 @@
  * @agents Analyst workspace of one request (/ai analyst screen and CRM), app-community#1599/#1600:
  * WhatsApp-like conversation + actions: status, category, responsible (only the context's responders:
  * CRM = salesmen/assistants, Support = Manager list), context relationship <-> support, due date,
- * reply to the customer or internal note, and call the company's AI (only when one is connected).
+ * tabs Conversa (customer) / Interno (team, app-community#1782), reply in the open tab, and call the company's AI (only when one is connected).
  * Who may reply mirrors the backend rule (TicketRulesService): non-responders see a notice.
  */
 import React, {useCallback, useEffect, useState} from 'react';
@@ -29,6 +29,7 @@ import useRealtimeReload from './useRealtimeReload';
 import {useStore} from '@store';
 
 const {idOf, messageRole, conversationChannel} = require('../mcp/mcpChatUtils');
+const {splitThreads, THREADS, threadVisibility} = require('./ticketUtils');
 
 const CHANNELS = {whatsapp: 'WhatsApp', email: 'E-mail', web: 'App'};
 const DUE_OPTIONS = [
@@ -51,7 +52,9 @@ export default function TicketWorkspace({taskId, extra = null}) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [options, setOptions] = useState({statuses: [], categories: [], responders: [], canReply: false, ais: []});
-  const [mode, setMode] = useState('public');
+  // Tabs below the status (app-community#1782): the customer conversation and the team's internal one.
+  const [thread, setThread] = useState(THREADS.public);
+  const mode = threadVisibility(thread);
   const [assignOpen, setAssignOpen] = useState(false);
 
   const providerId = idOf(task?.provider);
@@ -193,40 +196,46 @@ export default function TicketWorkspace({taskId, extra = null}) {
           </TouchableOpacity>
         ) : null}
       </View>
+      <View style={{flexDirection: 'row', marginTop: 6}}>
+        {[
+          [THREADS.public, `Conversa${channel ? ` (${channel})` : ''}`, threads.public.length],
+          [THREADS.internal, 'Interno', threads.internal.length],
+        ].map(([value, label, count]) => {
+          const active = thread === value;
+          return (
+            <TouchableOpacity
+              key={value}
+              onPress={() => setThread(value)}
+              style={{paddingHorizontal: 14, paddingVertical: 8, borderBottomWidth: 2, borderBottomColor: active ? palette.chipActive : 'transparent'}}>
+              <Text style={{color: active ? palette.text : palette.muted, fontSize: 13, fontWeight: active ? '700' : '400'}}>
+                {label} · {count}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
     </View>
   ) : null;
 
-  const modeChips = (
-    <View style={{flexDirection: 'row', marginBottom: 6}}>
-      {[
-        ['public', `Responder cliente${channel ? ` (${channel})` : ''}`],
-        ['private', 'Nota interna'],
-      ].map(([value, label]) => (
-        <TouchableOpacity key={value} style={btn(mode === value)} onPress={() => setMode(value)}>
-          <Text style={{color: mode === value ? palette.chipActiveText : palette.chipText, fontSize: 12}}>{label}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
+  const threads = splitThreads(messages);
 
   return (
     <View style={{flex: 1, minHeight: 0}}>
       <ConversationView
         header={header}
-        messages={messages}
+        messages={threads[thread]}
         loading={loading}
         describe={describe}
         onSend={send}
         pendingKind={mode === 'public' ? 'msg' : 'note'}
         uploadCompanyId={providerId}
-        placeholder={mode === 'public' ? 'Mensagem para o cliente' : 'Nota visível só para a equipe'}
+        placeholder={mode === 'public' ? 'Mensagem para o cliente' : 'Mensagem interna, visível só para a equipe'}
         canSend={options.canReply}
         disabledText={
           task?.type === 'relationship'
             ? 'Somente vendedores e assistentes de vendas respondem chamados comerciais.'
             : 'Somente quem atende suporte (Configurador → Atendimento) responde estes chamados.'
         }
-        composerTop={modeChips}
         footer={typeof extra === 'function' ? extra(task) : extra}
         onError={onError}
       />

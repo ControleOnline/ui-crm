@@ -65,3 +65,19 @@ test('contractLabel names proposals and contracts', () => {
   assert.equal(contractLabel({'@id': '/contracts/13', contractModel: {context: 'contract'}}), 'Contrato #13');
   assert.equal(contractLabel({id: 14}), 'Contrato #14');
 });
+
+test('threads: public conversation and internal notes in separate tabs (app-community#1782)', () => {
+  const {splitThreads, threadVisibility, THREADS} = require('../../../../react/pages/tickets/ticketUtils');
+  const messages = [
+    {id: 1, visibility: 'public'},
+    {id: 2, visibility: 'private'},
+    {id: 3},
+    {id: 4, visibility: 'private'},
+  ];
+  const threads = splitThreads(messages);
+  assert.deepEqual(threads.public.map(m => m.id), [1, 3]);
+  assert.deepEqual(threads.internal.map(m => m.id), [2, 4]);
+  assert.deepEqual(splitThreads(null), {public: [], internal: []});
+  assert.equal(threadVisibility(THREADS.internal), 'private');
+  assert.equal(threadVisibility(THREADS.public), 'public');
+});
