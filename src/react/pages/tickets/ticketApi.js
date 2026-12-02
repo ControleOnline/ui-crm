@@ -12,8 +12,9 @@ export const toItems = res => {
 
 export const fetchStatuses = async type => toItems(await api.fetch('/statuses', {params: {context: type, itemsPerPage: 100}}));
 
-export const fetchTickets = async (type, companyId) =>
-  toItems(await api.fetch('/tasks', {params: {type, provider: `/people/${companyId}`, 'order[alterDate]': 'desc', itemsPerPage: 300}}));
+/** @param {object} extra more filters, e.g. {taskFor: '/people/7'} (the salesman's own opportunities) */
+export const fetchTickets = async (type, companyId, extra = {}) =>
+  toItems(await api.fetch('/tasks', {params: {type, provider: `/people/${companyId}`, 'order[alterDate]': 'desc', itemsPerPage: 300, ...extra}}));
 
 // Customer conversations the AI is still triaging (internal /ai chats are filtered out by the caller).
 export const fetchTriage = async companyId =>

@@ -7,8 +7,8 @@ const {idOf, isCustomerConversation} = require('../mcp/mcpChatUtils');
 const TRIAGE_COLUMN = 'triage';
 
 const TICKET_TYPES = {
-  relationship: {title: 'Funil comercial', label: 'Comercial', empty: 'Nenhuma oportunidade.'},
-  support: {title: 'Suporte', label: 'Suporte', empty: 'Nenhum chamado.'},
+  relationship: {title: 'Funil comercial', listTitle: 'Oportunidades', counter: 'oportunidades', label: 'Comercial', empty: 'Nenhuma oportunidade.'},
+  support: {title: 'Suporte', listTitle: 'Chamados de suporte', counter: 'chamados', label: 'Suporte', empty: 'Nenhum chamado.'},
 };
 
 const statusOrder = status => {
@@ -72,7 +72,29 @@ const timeAgo = (value, now = Date.now()) => {
   return `${Math.round(hours / 24)} d`;
 };
 
+/** The same requests are shown as a board (kanban) or a list (app-community#1774). */
+const VIEWS = ['kanban', 'list'];
+const normalizeView = (value, fallback = 'kanban') => (VIEWS.includes(value) ? value : fallback);
+const viewStorageKey = type => `tickets-view:${type}`;
+
+/**
+ * List view: the requests of every column (or of one, `columnKey`) in a single list, most recently
+ * changed first, each with its column (stage) for the status pill.
+ */
+const listRows = (columns, columnKey = '') => {
+  const rows = [];
+  (columns || []).forEach(column => {
+    if (columnKey && column.key !== columnKey) return;
+    column.tasks.forEach(task => rows.push({task, column: {key: column.key, title: column.title, color: column.color}}));
+  });
+  return rows.sort((a, b) => new Date(b.task.alterDate || 0).getTime() - new Date(a.task.alterDate || 0).getTime());
+};
+
 module.exports = {
+  VIEWS,
+  listRows,
+  normalizeView,
+  viewStorageKey,
   TRIAGE_COLUMN,
   TICKET_TYPES,
   buildColumns,

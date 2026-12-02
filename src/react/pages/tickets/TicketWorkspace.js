@@ -39,6 +39,7 @@ const DUE_OPTIONS = [
   {value: '7', label: 'Em 7 dias'},
 ];
 
+/** @param extra node, or (task) => node: sections that depend on the request type (app-community#1774) */
 export default function TicketWorkspace({taskId, extra = null}) {
   const palette = useChatPalette();
   const {showError, showSuccess} = useToastMessage();
@@ -226,7 +227,7 @@ export default function TicketWorkspace({taskId, extra = null}) {
             : 'Somente quem atende suporte (Configurador → Atendimento) responde estes chamados.'
         }
         composerTop={modeChips}
-        footer={extra}
+        footer={typeof extra === 'function' ? extra(task) : extra}
         onError={onError}
       />
       <AssignAiModal

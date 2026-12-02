@@ -1,15 +1,15 @@
 {
-  "version": "1.0.95",
+  "version": "1.0.97",
   "rc": 1,
-  "branch": "rc/1.0.95-rc.1",
-  "baseMaster": "d81ec7918dcef8cc4ff7fc5079cb7c1ff0bfd4b5",
-  "baseTag": "v1.0.94",
+  "branch": "rc/1.0.97-rc.1",
+  "baseMaster": "d8d59465745f54b8a65ff279b96ff7f907c75c79",
+  "baseTag": "v1.0.96",
   "tasks": [
-    1771
+    1774
   ],
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-crm": "2d383e5b52a77335d4c772eb1f46712fe6f2e9e0"
+    "ControleOnline/ui-crm": "f5f370d8f286063babbe0a467aac93e016e9e8ed"
   },
-  "note": "master + cherry-pick of task-1771 only (dev carries other unreleased work)"
+  "note": "master + cherry-pick of task-1774 only (dev carries other unreleased work)"
 }
