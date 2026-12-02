@@ -36,9 +36,10 @@ export const makeTicketStyles = p =>
     // view switch (kanban / list) and list view, app-community#1774
     viewToggle: {flexDirection: 'row', gap: 4},
     viewBtn: {borderWidth: 1, borderColor: p.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: p.panel},
-    viewBtnActive: {borderColor: p.chipActive, backgroundColor: p.chipActive},
+    // Active = outlined + bold: readable in any company theme (chipActiveText can lack contrast).
+    viewBtnActive: {borderColor: p.chipActive, borderWidth: 2},
     viewBtnText: {color: p.text, fontSize: 12, fontWeight: '600'},
-    viewBtnTextActive: {color: p.chipActiveText},
+    viewBtnTextActive: {color: p.text, fontWeight: '800'},
     listWrap: {flex: 1},
     stageBar: {flexGrow: 0, borderBottomWidth: 1, borderBottomColor: p.border},
     stageBarContent: {padding: 8, gap: 6},
@@ -47,6 +48,8 @@ export const makeTicketStyles = p =>
     row: {flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: p.otherBubble, borderWidth: 1, borderColor: p.border, borderRadius: 10, padding: 10},
     rowMain: {flex: 1, minWidth: 0},
     rowActions: {flexDirection: 'row', gap: 6},
+    section: {borderTopWidth: 1, borderTopColor: p.border, padding: 12, gap: 8},
+    sectionTitle: {color: p.text, fontSize: 14, fontWeight: '700'},
     stagePill: {borderWidth: 1, borderColor: p.chipActive, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 3, maxWidth: 160},
     stagePillText: {color: p.text, fontSize: 11, fontWeight: '600', textTransform: 'capitalize'},
     spinner: {marginTop: 24},
