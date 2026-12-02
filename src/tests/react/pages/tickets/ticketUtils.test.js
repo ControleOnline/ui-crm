@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 
-const {buildColumns, neighbourStatus, personName, timeAgo} = require('../../../../react/pages/tickets/ticketUtils');
+const {buildColumns, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
 
 const statuses = [
   {'@id': '/statuses/30', status: 'ganho', realStatus: 'closed'},
@@ -40,4 +40,22 @@ test('personName and timeAgo', () => {
   assert.equal(timeAgo('2026-11-14T11:30:00Z', now), '30 min');
   assert.equal(timeAgo('2026-11-14T02:00:00Z', now), '10 h');
   assert.equal(timeAgo('2026-11-10T12:00:00Z', now), '4 d');
+});
+
+test('listRows flattens the columns newest first, optionally one column', () => {
+  const columns = [
+    {key: 'triage', title: 'Triagem IA', color: null, tasks: [{id: 1, alterDate: '2026-11-14T10:00:00Z'}]},
+    {key: '10', title: 'aberto', color: '#f00', tasks: [{id: 2, alterDate: '2026-11-14T12:00:00Z'}, {id: 3, alterDate: '2026-11-13T12:00:00Z'}]},
+  ];
+  assert.deepEqual(listRows(columns).map(r => r.task.id), [2, 1, 3]);
+  assert.equal(listRows(columns)[0].column.title, 'aberto');
+  assert.deepEqual(listRows(columns, '10').map(r => r.task.id), [2, 3]);
+  assert.deepEqual(listRows(undefined), []);
+});
+
+test('normalizeView only accepts kanban or list', () => {
+  assert.equal(normalizeView('list'), 'list');
+  assert.equal(normalizeView('grid'), 'kanban');
+  assert.equal(normalizeView(null, 'list'), 'list');
+  assert.equal(viewStorageKey('support'), 'tickets-view:support');
 });

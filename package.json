@@ -21,6 +21,7 @@
     "test:proposal-products-navigation": "node --test src/tests/react/pages/proposals/navigation.test.js src/tests/react/pages/proposals/proposalListHelpers.test.js",
     "test:shop-franchise-visibility": "node --test src/tests/react/pages/settings/sections/shop/shopFranchiseVisibility.test.js",
     "test:marketing-events": "node --test src/tests/react/pages/crm/marketingEventsHelpers.test.cjs",
+    "test:tickets": "node --test src/tests/react/pages/tickets/ticketUtils.test.js",
     "test:conversation": "node --test src/tests/react/components/conversation/formatText.test.js src/tests/react/pages/mcp/mcpChatUtils.test.js",
     "test:ai-instructions": "node --test src/tests/react/utils/aiInstructions.test.js"
   },
