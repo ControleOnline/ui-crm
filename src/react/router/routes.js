@@ -147,7 +147,7 @@ const crmRoutes = [
     },
   },
   {
-    // Kanban of CRM opportunities (+ AI triage column).
+    // Requests screen, type relationship (kanban/list switch, app-community#1774). CrmIndex = the same, as a list.
     name: 'CrmFunnel',
     component: CrmFunnelPage,
     path: 'crm/funnel',
@@ -161,7 +161,7 @@ const crmRoutes = [
     },
   },
   {
-    // Support tickets funnel (clone of the CRM funnel for type=support).
+    // Requests screen, type support (kanban/list switch, app-community#1774).
     name: 'SupportFunnel',
     component: SupportFunnelPage,
     path: 'ai',
@@ -175,7 +175,7 @@ const crmRoutes = [
     },
   },
   {
-    // One customer ticket (ia/relationship/support): conversation, notes, AI.
+    // The one request detail for every type (CrmConversation is an alias): conversation, notes, AI, type sections.
     name: 'TicketConversation',
     component: TicketConversationPage,
     path: 'ticket/:taskId',
