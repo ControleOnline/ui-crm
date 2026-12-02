@@ -1,9 +1,9 @@
 {
-  "version": "1.0.98",
+  "version": "1.0.99",
   "rc": 1,
-  "branch": "rc/1.0.98-rc.1",
-  "baseMaster": "68eaffcd153eba51d370a3e0a98dd293a602c35c",
-  "baseTag": "v1.0.97",
+  "branch": "rc/1.0.99-rc.1",
+  "baseMaster": "e4d21f1115058968d1cef53b04a1321666ef638d",
+  "baseTag": "v1.0.98",
   "tasks": [
     1774
   ],
@@ -11,5 +11,5 @@
   "repositories": {
     "ControleOnline/ui-crm": "1f89a812ff7a27cd4d9b422b1a96913395e1ac55"
   },
-  "note": "master + cherry-pick of task-1774 only"
+  "note": "1.0.98 was taken by the publish workflow's automatic bump of 1.0.97; same content as rc/1.0.98-rc.1"
 }
