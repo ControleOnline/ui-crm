@@ -101,7 +101,24 @@ const contractLabel = contract => {
   return `${context === 'proposal' ? 'Proposta' : 'Contrato'} #${idOf(contract) || ''}`.trim();
 };
 
+/**
+ * Tabs of a request (app-community#1782): "Conversa" = what the customer sees (public), "Interno" =
+ * the team's parallel conversation (private notes, AI handoffs). Order is kept.
+ */
+const THREADS = {public: 'public', internal: 'internal'};
+const splitThreads = messages => {
+  const out = {public: [], internal: []};
+  (Array.isArray(messages) ? messages : []).forEach(m => {
+    out[m?.visibility === 'private' ? 'internal' : 'public'].push(m);
+  });
+  return out;
+};
+const threadVisibility = thread => (thread === THREADS.internal ? 'private' : 'public');
+
 module.exports = {
+  THREADS,
+  splitThreads,
+  threadVisibility,
   VIEWS,
   contractLabel,
   toItems,
