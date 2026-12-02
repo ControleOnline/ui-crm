@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 
-const {buildColumns, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
+const {buildColumns, contractLabel, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
 
 const statuses = [
   {'@id': '/statuses/30', status: 'ganho', realStatus: 'closed'},
@@ -58,4 +58,10 @@ test('normalizeView only accepts kanban or list', () => {
   assert.equal(normalizeView('grid'), 'kanban');
   assert.equal(normalizeView(null, 'list'), 'list');
   assert.equal(viewStorageKey('support'), 'tickets-view:support');
+});
+
+test('contractLabel names proposals and contracts', () => {
+  assert.equal(contractLabel({id: 12, contractModel: {context: 'proposal'}}), 'Proposta #12');
+  assert.equal(contractLabel({'@id': '/contracts/13', contractModel: {context: 'contract'}}), 'Contrato #13');
+  assert.equal(contractLabel({id: 14}), 'Contrato #14');
 });

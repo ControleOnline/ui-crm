@@ -47,6 +47,8 @@ export const makeTicketStyles = p =>
     row: {flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: p.otherBubble, borderWidth: 1, borderColor: p.border, borderRadius: 10, padding: 10},
     rowMain: {flex: 1, minWidth: 0},
     rowActions: {flexDirection: 'row', gap: 6},
+    section: {borderTopWidth: 1, borderTopColor: p.border, padding: 12, gap: 8},
+    sectionTitle: {color: p.text, fontSize: 14, fontWeight: '700'},
     stagePill: {borderWidth: 1, borderColor: p.chipActive, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 3, maxWidth: 160},
     stagePillText: {color: p.text, fontSize: 11, fontWeight: '600', textTransform: 'capitalize'},
     spinner: {marginTop: 24},
