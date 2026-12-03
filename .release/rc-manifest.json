@@ -1,14 +1,14 @@
 {
-  "version": "1.0.103",
+  "version": "1.0.105",
   "rc": 1,
-  "branch": "rc/1.0.103-rc.1",
-  "baseMaster": "61c89cbc067ab77c24a275181c8f9b8b7a87ac8e",
-  "baseTag": "v1.0.102",
+  "branch": "rc/1.0.105-rc.1",
+  "baseMaster": "e2595b86308094b2dd74314d6a39734400a07131",
+  "baseTag": "v1.0.104",
   "tasks": [
-    1782
+    1783
   ],
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-crm": "258941c5472762bd2eaba16f47d0fca2d3b5f9de"
+    "ControleOnline/ui-crm": "e867fca3a7a5601facd67ec7bc4185fedc4a7801"
   }
 }
