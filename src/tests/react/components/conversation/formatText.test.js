@@ -38,3 +38,13 @@ test('initialsOf uses up to two words', () => {
   assert.equal(initialsOf('Luiz Kim Dias'), 'LK');
   assert.equal(initialsOf(''), '?');
 });
+
+test('delivery ticks follow WhatsApp status, else the send state (app-community#1783)', () => {
+  const {deliveryTick} = require('../../../../react/components/conversation/formatText');
+  assert.deepEqual(deliveryTick({deliveryStatus: 'sent', status: 'done'}), {symbol: '✓', read: false, failed: false});
+  assert.deepEqual(deliveryTick({deliveryStatus: 'delivered'}), {symbol: '✓✓', read: false, failed: false});
+  assert.deepEqual(deliveryTick({deliveryStatus: 'read'}), {symbol: '✓✓', read: true, failed: false});
+  assert.deepEqual(deliveryTick({deliveryStatus: 'failed'}), {symbol: '⚠', read: false, failed: true});
+  assert.deepEqual(deliveryTick({status: 'pending'}), {symbol: '🕓', read: false, failed: false});
+  assert.deepEqual(deliveryTick({}), {symbol: '✓', read: false, failed: false});
+});

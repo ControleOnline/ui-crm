@@ -58,4 +58,17 @@ const initialsOf = name =>
     .join('')
     .toUpperCase() || '?';
 
-module.exports = {parseRichText, dayLabel, timeLabel, initialsOf};
+// Ticks of my message (app-community#1783): WhatsApp delivery status when the channel reports it,
+// otherwise the local send state. read = blue double tick.
+const SEND_TICKS = {pending: '🕓', processing: '🕓', done: '✓✓', error: '⚠'};
+const DELIVERY_TICKS = {sent: '✓', delivered: '✓✓', read: '✓✓', failed: '⚠'};
+const deliveryTick = item => {
+  const delivery = String(item?.deliveryStatus || '').toLowerCase();
+  if (DELIVERY_TICKS[delivery]) {
+    return {symbol: DELIVERY_TICKS[delivery], read: delivery === 'read', failed: delivery === 'failed'};
+  }
+  const status = String(item?.status || '');
+  return {symbol: SEND_TICKS[status] || '✓', read: false, failed: status === 'error'};
+};
+
+module.exports = {parseRichText, dayLabel, timeLabel, initialsOf, deliveryTick};
