@@ -1,12 +1,12 @@
 {
   "name": "@controleonline/ui-crm",
-  "version": "1.0.42",
+  "version": "1.0.105",
   "author": "ControleOnline",
   "description": "ControleOnline CRM Quasar UI Component",
   "license": "MIT",
   "main": "src/react/index.js",
   "scripts": {
-    "test": "npm run test:crm-empty-state && npm run test:opportunity-status-filter && npm run test:general-settings && npm run test:opportunity-editor-references && npm run test:royalties-payable && npm run test:royalties-receivable && npm run test:income-statements && npm run test:seller-commissions && npm run test:proposal-product-selection && npm run test:proposal-products-navigation && npm run test:shop-franchise-visibility && npm run test:marketing-events",
+    "test": "npm run test:crm-empty-state && npm run test:opportunity-status-filter && npm run test:general-settings && npm run test:opportunity-editor-references && npm run test:royalties-payable && npm run test:royalties-receivable && npm run test:income-statements && npm run test:seller-commissions && npm run test:proposal-product-selection && npm run test:proposal-products-navigation && npm run test:shop-franchise-visibility && npm run test:marketing-events && npm run test:conversation && npm run test:document-header && npm run test:ai-instructions",
     "test:crm-empty-state": "node --test src/tests/react/utils/opportunityEmptyState.test.js",
     "test:opportunity-status-filter": "node --test src/tests/react/utils/opportunityStatusFilter.test.cjs",
     "test:general-settings": "node --test src/tests/react/pages/settings/generalSettings.shared.test.js",
@@ -15,18 +15,22 @@
     "test:royalties-receivable": "node --test src/tests/react/pages/royalties/royaltiesReceivableHelpers.test.js",
     "test:income-statements": "node --test src/tests/react/pages/comissions/incomeStatementsHelpers.test.js",
     "test:coverage": "c8 --reporter=clover --report-dir coverage npm test",
+    "test:document-header": "node --test src/tests/react/utils/documentHeader.test.js",
     "test:seller-commissions": "node --test src/tests/react/pages/comissions/sellerCommissionsHelpers.test.js",
     "test:proposal-product-selection": "node --test src/tests/react/utils/proposalProductSelection.test.js src/tests/react/utils/proposalCreateHelpers.test.js",
     "test:proposal-products-navigation": "node --test src/tests/react/pages/proposals/navigation.test.js src/tests/react/pages/proposals/proposalListHelpers.test.js",
     "test:shop-franchise-visibility": "node --test src/tests/react/pages/settings/sections/shop/shopFranchiseVisibility.test.js",
-    "test:marketing-events": "node --test src/tests/react/pages/crm/marketingEventsHelpers.test.cjs"
+    "test:marketing-events": "node --test src/tests/react/pages/crm/marketingEventsHelpers.test.cjs",
+    "test:tickets": "node --test src/tests/react/pages/tickets/ticketUtils.test.js",
+    "test:conversation": "node --test src/tests/react/components/conversation/formatText.test.js src/tests/react/pages/mcp/mcpChatUtils.test.js",
+    "test:ai-instructions": "node --test src/tests/react/utils/aiInstructions.test.js"
   },
   "devDependencies": {
     "c8": "^10.1.3"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/controleonline/conline-quasar-ui"
+    "url": "https://github.com/ControleOnline/ui-crm.git"
   },
   "bugs": "",
   "homepage": "https://www.controleonline.com/devs/plugins",

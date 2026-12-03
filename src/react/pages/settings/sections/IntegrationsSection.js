@@ -24,6 +24,7 @@ import {
   useGeneralSettingsStyles,
 } from '../GeneralSettings.styles';
 import GeneralSettingsSection from '../GeneralSettingsSection';
+import GoogleMarketingSection from './GoogleMarketingSection';
 import LoginSection from './LoginSection';
 import {
   toConfigCacheValue,
@@ -70,7 +71,7 @@ const IntegrationsSection = () => {
     configActions,
     mainCompany,
     mainCompanyLabel,
-    hasMainCompanyAccess,
+    hasDefaultCompanyAccess,
     isMainCompanySelected,
     isSaving,
     peopleActions,
@@ -87,7 +88,7 @@ const IntegrationsSection = () => {
    * This is the only place in the section that reads the company-scoped private payload remotely.
    */
   useEffect(() => {
-    if (!hasMainCompanyAccess || !mainCompany?.id) {
+    if (!hasDefaultCompanyAccess || !mainCompany?.id) {
       setPrivateConfigs({});
       setIsLoadingPrivateConfigs(false);
       return undefined;
@@ -142,7 +143,7 @@ const IntegrationsSection = () => {
     return () => {
       cancelled = true;
     };
-  }, [mainCompany?.id, hasMainCompanyAccess, showError]);
+  }, [mainCompany?.id, hasDefaultCompanyAccess, showError]);
 
   useEffect(() => {
     setCieloConfig(resolveCieloConfig(privateConfigs));
@@ -152,7 +153,7 @@ const IntegrationsSection = () => {
 
   const savePrivateConfig = useCallback(
     (configKey, configValue) => {
-      if (!hasMainCompanyAccess || !mainCompany?.id) {
+      if (!hasDefaultCompanyAccess || !mainCompany?.id) {
         showError(
           'Nao foi possivel identificar a empresa principal para salvar a integracao.',
         );
@@ -203,7 +204,7 @@ const IntegrationsSection = () => {
       configActions,
       mainCompany?.id,
       mainCompanyLabel,
-      hasMainCompanyAccess,
+      hasDefaultCompanyAccess,
       isMainCompanySelected,
       peopleActions,
       showError,
@@ -225,7 +226,7 @@ const IntegrationsSection = () => {
   );
 
   const editable =
-    hasMainCompanyAccess &&
+    hasDefaultCompanyAccess &&
     !!mainCompany?.id &&
     isMainCompanySelected &&
     !isSaving &&
@@ -244,7 +245,7 @@ const IntegrationsSection = () => {
         <Text style={localStyles.helperText}>
           {`Esses dados privados ficam vinculados a empresa principal (${mainCompanyLabel}).`}
         </Text>
-        {!isMainCompanySelected && hasMainCompanyAccess && (
+        {!isMainCompanySelected && hasDefaultCompanyAccess && (
           <Text style={localStyles.helperText}>
             Abra a empresa principal para editar as credenciais. Fora dela esta
             tela fica somente para consulta.
@@ -385,6 +386,8 @@ const IntegrationsSection = () => {
           styles={localStyles}
         />
       </GeneralSettingsSection>
+
+      <GoogleMarketingSection />
     </>
   );
 };
