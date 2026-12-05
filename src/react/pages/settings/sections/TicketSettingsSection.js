@@ -13,6 +13,7 @@ import {fetchTicketSettings, saveTicketSettings} from '../../../components/conve
 import {useGeneralSettingsPalette, useGeneralSettingsStyles} from '../GeneralSettings.styles';
 import GeneralSettingsSection from '../GeneralSettingsSection';
 import AttendanceSettings from './AttendanceSettings';
+import ReplyIdentificationSettings from './ReplyIdentificationSettings';
 import {useGeneralSettingsConfig} from '../GeneralSettings.shared';
 
 const STRATEGIES = [
@@ -116,6 +117,12 @@ export default function TicketSettingsSection() {
         title="Comercial (CRM)"
         description="Quando vai para uma pessoa, segue a distribuição de clientes do CRM: cada cliente é atendido pelo seu vendedor; clientes sem vendedor recebem um pela estratégia da aba CRM.">
         {attendance('relationship')}
+      </GeneralSettingsSection>
+
+      <GeneralSettingsSection
+        title="Identificação nas respostas"
+        description="Coloca no início de cada resposta enviada ao cliente (WhatsApp e e-mail) quem respondeu: a IA ou o analista.">
+        <ReplyIdentificationSettings value={settings.identification} onSave={patch => save({identification: patch})} palette={palette} styles={styles} Choice={Choice} />
       </GeneralSettingsSection>
       {saving ? <ActivityIndicator style={{marginTop: 8}} /> : null}
     </View>
