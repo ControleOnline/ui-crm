@@ -26,6 +26,8 @@ import {
 } from '../../components/conversation/requestApi';
 import AssignAiModal from './AssignAiModal';
 import useRealtimeReload from './useRealtimeReload';
+
+const {aiAttending} = require('./ticketUtils');
 import {useStore} from '@store';
 
 const {idOf, messageRole, conversationChannel} = require('../mcp/mcpChatUtils');
@@ -188,11 +190,11 @@ export default function TicketWorkspace({taskId, extra = null}) {
           placeholder={task.dueDate ? new Date(task.dueDate).toLocaleDateString('pt-BR') : 'Sem previsão'}
           onChange={changeDue}
         />
-        {task.aiAgent ? (
+        {aiAttending(task, options.statuses) ? (
           <TouchableOpacity style={btn(true)} onPress={() => takeOver(taskId, providerId, task.type).then(() => load({quiet: true})).catch(e => onError(e?.message))}>
             <Text style={{color: palette.chipActiveText, fontSize: 12, fontWeight: '700'}}>IA atendendo · Assumir</Text>
           </TouchableOpacity>
-        ) : options.ais.length ? (
+        ) : !task.aiAgent && options.ais.length ? (
           <TouchableOpacity style={btn(false)} onPress={() => setAssignOpen(true)}>
             <Text style={{color: palette.chipText, fontSize: 12, fontWeight: '700'}}>Acionar IA</Text>
           </TouchableOpacity>
