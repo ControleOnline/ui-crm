@@ -115,7 +115,23 @@ const splitThreads = messages => {
 };
 const threadVisibility = thread => (thread === THREADS.internal ? 'private' : 'public');
 
+const iriOf = value => (value && typeof value === 'object' ? value['@id'] || (value.id ? `/statuses/${value.id}` : '') : String(value || ''));
+/**
+ * "IA atendendo" only while the request is open: a closed/canceled request keeps aiAgent (the AI resumes if the
+ * customer reopens it), but nobody is attending it now (app-community#1831). The status may come embedded or as an
+ * IRI resolved against the known statuses.
+ */
+const aiAttending = (task, statuses = []) => {
+  if (!task?.aiAgent) return false;
+  const status = task.taskStatus;
+  const real = status && typeof status === 'object' && status.realStatus
+    ? status.realStatus
+    : (statuses || []).find(s => s && iriOf(s) === iriOf(status))?.realStatus;
+  return !['closed', 'canceled'].includes(real);
+};
+
 module.exports = {
+  aiAttending,
   THREADS,
   splitThreads,
   threadVisibility,

@@ -19,7 +19,7 @@ import {assignAi, fetchStatuses, fetchTickets, fetchTriage, moveTicket} from './
 import useTicketStyles from './tickets.styles';
 
 const {idOf, conversationChannel} = require('../mcp/mcpChatUtils');
-const {TICKET_TYPES, buildColumns, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('./ticketUtils');
+const {aiAttending, TICKET_TYPES, buildColumns, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('./ticketUtils');
 
 const CHANNEL_LABELS = {whatsapp: 'WhatsApp', email: 'E-mail', web: 'Site'};
 
@@ -38,12 +38,12 @@ const writeView = (type, view) => {
   }
 };
 
-const Badges = ({task}) => {
+const Badges = ({task, statuses}) => {
   const {styles} = useTicketStyles();
   const channel = conversationChannel(task);
   return (
     <View style={styles.badges}>
-      {task.aiAgent ? <View style={[styles.badge, styles.badgeAi]}><Text style={[styles.badgeText, styles.badgeAiText]}>IA atendendo</Text></View> : null}
+      {aiAttending(task, statuses) ? <View style={[styles.badge, styles.badgeAi]}><Text style={[styles.badgeText, styles.badgeAiText]}>IA atendendo</Text></View> : null}
       {CHANNEL_LABELS[channel] ? <View style={styles.badge}><Text style={styles.badgeText}>{CHANNEL_LABELS[channel]}</Text></View> : null}
     </View>
   );
@@ -59,7 +59,7 @@ const TicketCard = ({task, columns, onMove, onAssign, onOpen, onEdit}) => {
       <Text style={styles.cardMeta} numberOfLines={1}>
         {[personName(task.client), timeAgo(task.alterDate)].filter(Boolean).join(' · ')}
       </Text>
-      <Badges task={task} />
+      <Badges task={task} statuses={(columns || []).map(c => c.status).filter(Boolean)} />
       <View style={styles.cardActions}>
         {previous ? <TouchableOpacity style={styles.iconBtn} onPress={() => onMove(task, previous)}><Text style={styles.iconBtnText}>◀</Text></TouchableOpacity> : null}
         {next ? <TouchableOpacity style={styles.iconBtn} onPress={() => onMove(task, next)}><Text style={styles.iconBtnText}>▶</Text></TouchableOpacity> : null}
@@ -80,7 +80,7 @@ const TicketRow = ({row, onOpen, onAssign, onEdit}) => {
         <Text style={styles.cardMeta} numberOfLines={1}>
           {[personName(task.client), timeAgo(task.alterDate)].filter(Boolean).join(' · ')}
         </Text>
-        <Badges task={task} />
+        <Badges task={task} statuses={column.status ? [column.status] : []} />
       </View>
       <View style={[styles.stagePill, column.color ? {borderColor: column.color} : null]}>
         <Text style={styles.stagePillText} numberOfLines={1}>{column.title}</Text>
