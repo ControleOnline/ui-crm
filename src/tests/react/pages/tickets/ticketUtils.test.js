@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 
-const {buildColumns, contractLabel, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
+const {aiAttending, buildColumns, contractLabel, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
 
 const statuses = [
   {'@id': '/statuses/30', status: 'ganho', realStatus: 'closed'},
@@ -80,4 +80,13 @@ test('threads: public conversation and internal notes in separate tabs (app-comm
   assert.deepEqual(splitThreads(null), {public: [], internal: []});
   assert.equal(threadVisibility(THREADS.internal), 'private');
   assert.equal(threadVisibility(THREADS.public), 'public');
+});
+
+test('aiAttending: the AI badge only on open requests (app-community#1831)', () => {
+  assert.equal(aiAttending({aiAgent: 'auto', taskStatus: {realStatus: 'open'}}), true);
+  assert.equal(aiAttending({aiAgent: 'auto', taskStatus: {realStatus: 'closed'}}), false);
+  assert.equal(aiAttending({aiAgent: 'auto', taskStatus: '/statuses/30'}, statuses), false, 'IRI resolved: ganho = closed');
+  assert.equal(aiAttending({aiAgent: 'auto', taskStatus: '/statuses/20'}, statuses), true);
+  assert.equal(aiAttending({aiAgent: 'auto', taskStatus: '/statuses/99'}, statuses), true, 'unknown status: still shown');
+  assert.equal(aiAttending({aiAgent: null, taskStatus: {realStatus: 'open'}}), false);
 });
