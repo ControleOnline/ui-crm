@@ -14,6 +14,7 @@ import {useGeneralSettingsPalette, useGeneralSettingsStyles} from '../GeneralSet
 import GeneralSettingsSection from '../GeneralSettingsSection';
 import AttendanceSettings from './AttendanceSettings';
 import ReplyIdentificationSettings from './ReplyIdentificationSettings';
+import ReopenDaysSettings from './ReopenDaysSettings';
 import {useGeneralSettingsConfig} from '../GeneralSettings.shared';
 
 const STRATEGIES = [
@@ -123,6 +124,12 @@ export default function TicketSettingsSection() {
         title="Identificação nas respostas"
         description="Coloca no início de cada resposta enviada ao cliente (WhatsApp e e-mail) quem respondeu: a IA ou o analista.">
         <ReplyIdentificationSettings value={settings.identification} onSave={patch => save({identification: patch})} palette={palette} styles={styles} Choice={Choice} />
+      </GeneralSettingsSection>
+
+      <GeneralSettingsSection
+        title="Retomada de chamados"
+        description="Quando o cliente volta a falar sobre um chamado encerrado há pouco, a conversa continua nele. A IA também só pergunta o departamento quando não consegue identificar pela mensagem.">
+        <ReopenDaysSettings value={settings.reopen_days} onSave={days => save({reopen_days: days})} palette={palette} styles={styles} />
       </GeneralSettingsSection>
       {saving ? <ActivityIndicator style={{marginTop: 8}} /> : null}
     </View>
