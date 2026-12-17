@@ -56,6 +56,13 @@ const neighbourStatus = (columns, task, step) => {
   return stages[index + step]?.status || null;
 };
 
+/** Default stages are registered in English; custom stage names are kept (app-community#2048). */
+const STAGE_LABELS = {open: 'Aberto', pending: 'Pendente', closed: 'Fechado', canceled: 'Cancelado', cancelled: 'Cancelado'};
+const stageLabel = title => {
+  const key = String(title ?? '').trim().toLowerCase();
+  return Object.hasOwn(STAGE_LABELS, key) ? STAGE_LABELS[key] : String(title ?? '');
+};
+
 const personName = people => {
   if (!people) return '';
   if (typeof people === 'string') return '';
@@ -146,5 +153,6 @@ module.exports = {
   buildColumns,
   neighbourStatus,
   personName,
+  stageLabel,
   timeAgo,
 };

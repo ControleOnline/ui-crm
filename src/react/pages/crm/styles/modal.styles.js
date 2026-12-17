@@ -35,6 +35,14 @@ const modalStyles = {
   closeButton: {
     padding: 4,
   },
+  // Negative margin keeps the header height while the touch area reaches 44 px.
+  closeButtonCompact: {
+    width: 44,
+    height: 44,
+    margin: -10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   modalBody: {
     padding: 18,
   },

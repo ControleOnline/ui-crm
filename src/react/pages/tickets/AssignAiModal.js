@@ -6,7 +6,7 @@ import {ActivityIndicator, Modal, Text, TextInput, TouchableOpacity, View} from 
 import useTicketStyles from './tickets.styles';
 
 export default function AssignAiModal({visible, ticketName, onCancel, onConfirm}) {
-  const {styles, palette} = useTicketStyles();
+  const {styles, palette} = useTicketStyles({responsive: true});
   const [instructions, setInstructions] = useState('');
   const [busy, setBusy] = useState(false);
 
