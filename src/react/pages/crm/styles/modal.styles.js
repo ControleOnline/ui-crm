@@ -43,6 +43,10 @@ const modalStyles = {
     alignItems: 'center',
     justifyContent: 'center',
   },
+  touchCompact: {
+    minWidth: 44,
+    minHeight: 46,
+  },
   modalBody: {
     padding: 18,
   },
@@ -298,6 +302,8 @@ const modalStyles = {
     color: '#0F172A',
   },
   yearInput: {
+    // Web inputs keep an intrinsic width that squeezed day and month on phones.
+    minWidth: 0,
     textAlign: 'center',
     justifyContent: 'center',
   },
