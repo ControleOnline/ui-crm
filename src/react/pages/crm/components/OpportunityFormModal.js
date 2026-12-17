@@ -4,16 +4,17 @@ import { Text } from 'react-native-animatable';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 import AnimatedModal from '@controleonline/ui-common/src/react/components/AnimatedModal';
+import useCompact from '../../../hooks/useCompact';
 import { formatPhoneValue } from '../../../utils/opportunityPhone';
 import { getMonthsArray } from '../../../utils/opportunityDate';
 import ModalCloseButton from './ModalCloseButton';
 import styles from '../index.styles';
 
-const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [] }) => (
+const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [], touch }) => (
   <View style={styles.phoneInputsContainer}>
     {phones.length === 0 && (
       <TouchableOpacity
-        style={styles.addPhoneButton}
+        style={[styles.addPhoneButton, touch]}
         onPress={() => onAdd(isEdit)}>
         <Icon name="plus" size={16} color="#10b981" />
         <Text style={styles.addPhoneText}>
@@ -34,7 +35,7 @@ const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [] }) => (
           maxLength={15}
         />
         <TouchableOpacity
-          style={styles.removePhoneButton}
+          style={[styles.removePhoneButton, touch]}
           onPress={() => onRemove(index, isEdit)}>
           <Icon name="trash" size={16} color="#c10015" />
         </TouchableOpacity>
@@ -43,7 +44,7 @@ const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [] }) => (
 
     {phones.length > 0 && (
       <TouchableOpacity
-        style={styles.addPhoneButton}
+        style={[styles.addPhoneButton, touch]}
         onPress={() => onAdd(isEdit)}>
         <Icon name="plus" size={16} color="#10b981" />
         <Text style={styles.addPhoneText}>
@@ -54,8 +55,8 @@ const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [] }) => (
   </View>
 );
 
-const SelectButton = ({ children, iconName, onPress }) => (
-  <TouchableOpacity style={styles.selectButton} onPress={onPress}>
+const SelectButton = ({ children, iconName, onPress, touch }) => (
+  <TouchableOpacity style={[styles.selectButton, touch]} onPress={onPress}>
     <View style={styles.selectButtonContent}>
       {iconName && (
         <Icon
@@ -93,6 +94,9 @@ const OpportunityFormModal = ({
   setStatusPickerVisible,
   visible,
 }) => {
+  // Phones: every control of the form is at least 44 px (app-community#2048).
+  const touch = useCompact() ? styles.touchCompact : null;
+
   const setField = (field, value) => {
     setOpportunity(prev => ({
       ...prev,
@@ -125,6 +129,7 @@ const OpportunityFormModal = ({
               {global.t?.t('people', 'form', 'provider')}
             </Text>
             <SelectButton
+              touch={touch}
               iconName="user"
               onPress={() => setProviderPickerVisible(true)}>
               <Text style={styles.selectButtonText}>
@@ -138,7 +143,7 @@ const OpportunityFormModal = ({
             <Text style={styles.editLabel}>
               {global.t?.t('people', 'form', 'status')}
             </Text>
-            <SelectButton onPress={() => setStatusPickerVisible(true)}>
+            <SelectButton touch={touch} onPress={() => setStatusPickerVisible(true)}>
               {opportunity?.taskStatus?.color && (
                 <View
                   style={[
@@ -158,7 +163,7 @@ const OpportunityFormModal = ({
             <Text style={styles.editLabel}>
               {global.t?.t('people', 'form', 'category')}
             </Text>
-            <SelectButton onPress={() => setCategoryPickerVisible(true)}>
+            <SelectButton touch={touch} onPress={() => setCategoryPickerVisible(true)}>
               <Text style={styles.selectButtonText}>
                 {opportunity?.category?.name ||
                   global.t?.t('people', 'form', 'selectCategory')}
@@ -170,7 +175,7 @@ const OpportunityFormModal = ({
             <Text style={styles.editLabel}>
               {global.t?.t('people', 'form', 'criticality')}
             </Text>
-            <SelectButton onPress={() => setCriticalityPickerVisible(true)}>
+            <SelectButton touch={touch} onPress={() => setCriticalityPickerVisible(true)}>
               <Text style={styles.selectButtonText}>
                 {opportunity?.criticality?.name ||
                   global.t?.t('people', 'form', 'selectCriticality')}
@@ -182,7 +187,7 @@ const OpportunityFormModal = ({
             <Text style={styles.editLabel}>
               {global.t?.t('people', 'form', 'leadSource')}
             </Text>
-            <SelectButton onPress={() => setReasonPickerVisible(true)}>
+            <SelectButton touch={touch} onPress={() => setReasonPickerVisible(true)}>
               {showReasonIcon && (
                 <Icon
                   name={reasonIcon}
@@ -203,6 +208,7 @@ const OpportunityFormModal = ({
               {global.t?.t('people', 'form', 'phones')}
             </Text>
             <PhoneInputs
+              touch={touch}
               isEdit={isEdit}
               onAdd={onAddPhone}
               onRemove={onRemovePhone}
@@ -217,7 +223,7 @@ const OpportunityFormModal = ({
             </Text>
             <View style={styles.datePickerContainer}>
               <TouchableOpacity
-                style={[styles.dateSelectButton, { flex: 1 }]}
+                style={[styles.dateSelectButton, { flex: 1 }, touch]}
                 onPress={() => setDueDateDayPickerVisible(true)}>
                 <Text style={styles.dateSelectText}>
                   {opportunity?.dueDateDay ||
@@ -227,7 +233,7 @@ const OpportunityFormModal = ({
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.dateSelectButton, { flex: 2 }]}
+                style={[styles.dateSelectButton, { flex: 2 }, touch]}
                 onPress={() => setDueDateMonthPickerVisible(true)}>
                 <Text style={styles.dateSelectText}>
                   {opportunity?.dueDateMonth
@@ -240,7 +246,7 @@ const OpportunityFormModal = ({
               </TouchableOpacity>
 
               <TextInput
-                style={[styles.dateSelectButton, styles.yearInput, { flex: 1 }]}
+                style={[styles.dateSelectButton, styles.yearInput, { flex: 1 }, touch]}
                 value={opportunity?.dueDateYear || ''}
                 onChangeText={text => setField('dueDateYear', text)}
                 placeholder={global.t?.t('people', 'form', 'year')}
@@ -254,14 +260,14 @@ const OpportunityFormModal = ({
 
         <View style={styles.modalFooter}>
           <TouchableOpacity
-            style={[styles.modalButton, styles.cancelButton]}
+            style={[styles.modalButton, styles.cancelButton, touch]}
             onPress={onClose}>
             <Text style={styles.cancelButtonText}>
               {global.t?.t('people', 'action', 'cancel')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.modalButton, styles.saveButton]}
+            style={[styles.modalButton, styles.saveButton, touch]}
             onPress={onSave}>
             <Text style={styles.saveButtonText}>
               {isEdit

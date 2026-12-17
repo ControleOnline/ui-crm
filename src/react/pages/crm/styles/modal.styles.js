@@ -43,6 +43,10 @@ const modalStyles = {
     alignItems: 'center',
     justifyContent: 'center',
   },
+  touchCompact: {
+    minWidth: 44,
+    minHeight: 46,
+  },
   modalBody: {
     padding: 18,
   },
@@ -298,6 +302,8 @@ const modalStyles = {
     color: '#0F172A',
   },
   yearInput: {
+    // Web inputs keep an intrinsic width that squeezed day and month on phones.
+    minWidth: 0,
     textAlign: 'center',
     justifyContent: 'center',
   },
@@ -346,6 +352,8 @@ const modalStyles = {
     fontWeight: '600',
   },
   removePhoneButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 8,
     borderRadius: 10,
     backgroundColor: '#F43F5E10',
