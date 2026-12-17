@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import AnimatedModal from '@controleonline/ui-common/src/react/components/AnimatedModal';
 import { formatPhoneValue } from '../../../utils/opportunityPhone';
 import { getMonthsArray } from '../../../utils/opportunityDate';
+import ModalCloseButton from './ModalCloseButton';
 import styles from '../index.styles';
 
 const PhoneInputs = ({ isEdit, onAdd, onRemove, onUpdate, phones = [] }) => (
@@ -115,9 +116,7 @@ const OpportunityFormModal = ({
               : global.t?.t('people', 'modal', 'newOpportunity')}
             {isEdit ? opportunity?.id : ''}
           </Text>
-          <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-            <Icon name="times" size={20} color="#7f8c8d" />
-          </TouchableOpacity>
+          <ModalCloseButton onPress={onClose} />
         </View>
 
         <ScrollView style={styles.modalBody}>

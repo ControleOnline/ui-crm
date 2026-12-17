@@ -13,6 +13,7 @@ import AnimatedModal from '@controleonline/ui-common/src/react/components/Animat
 import { colors } from '@controleonline/../../src/styles/colors';
 import { formatDisplayUppercase } from '@controleonline/ui-common/src/react/utils/entityDisplay';
 import { normalizePeopleReferenceValue } from '../../../utils/opportunityPeople';
+import ModalCloseButton from './ModalCloseButton';
 import styles from '../index.styles';
 
 const ProviderSelectModal = ({
@@ -36,11 +37,7 @@ const ProviderSelectModal = ({
         <Text style={styles.selectModalTitle}>
           {global.t?.t('people', 'modal', 'selectProvider')}
         </Text>
-        <TouchableOpacity
-          onPress={closeProviderPicker}
-          style={styles.closeButton}>
-          <Icon name="times" size={20} color="#7f8c8d" />
-        </TouchableOpacity>
+        <ModalCloseButton onPress={closeProviderPicker} />
       </View>
 
       <View style={styles.selectModalSearchSection}>
