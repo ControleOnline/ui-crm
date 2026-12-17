@@ -352,6 +352,8 @@ const modalStyles = {
     fontWeight: '600',
   },
   removePhoneButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 8,
     borderRadius: 10,
     backgroundColor: '#F43F5E10',
