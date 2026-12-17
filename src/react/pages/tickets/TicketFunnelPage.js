@@ -19,7 +19,7 @@ import {assignAi, fetchStatuses, fetchTickets, fetchTriage, moveTicket} from './
 import useTicketStyles from './tickets.styles';
 
 const {idOf, conversationChannel} = require('../mcp/mcpChatUtils');
-const {aiAttending, TICKET_TYPES, buildColumns, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('./ticketUtils');
+const {aiAttending, TICKET_TYPES, buildColumns, listRows, neighbourStatus, normalizeView, personName, stageLabel, timeAgo, viewStorageKey} = require('./ticketUtils');
 
 const CHANNEL_LABELS = {whatsapp: 'WhatsApp', email: 'E-mail', web: 'Site'};
 
@@ -39,7 +39,7 @@ const writeView = (type, view) => {
 };
 
 const Badges = ({task, statuses}) => {
-  const {styles} = useTicketStyles();
+  const {styles} = useTicketStyles({responsive: true});
   const channel = conversationChannel(task);
   return (
     <View style={styles.badges}>
@@ -50,19 +50,19 @@ const Badges = ({task, statuses}) => {
 };
 
 const TicketCard = ({task, columns, onMove, onAssign, onOpen, onEdit}) => {
-  const {styles} = useTicketStyles();
+  const {styles, compact} = useTicketStyles({responsive: true});
   const previous = neighbourStatus(columns, task, -1);
   const next = neighbourStatus(columns, task, 1);
   return (
     <TouchableOpacity style={styles.card} onPress={() => onOpen(task)}>
-      <Text style={styles.cardTitle} numberOfLines={2}>{task.name || `#${idOf(task)}`}</Text>
-      <Text style={styles.cardMeta} numberOfLines={1}>
+      <Text style={styles.cardTitle} numberOfLines={compact ? 3 : 2}>{task.name || `#${idOf(task)}`}</Text>
+      <Text style={styles.cardMeta} numberOfLines={compact ? 2 : 1}>
         {[personName(task.client), timeAgo(task.alterDate)].filter(Boolean).join(' · ')}
       </Text>
       <Badges task={task} statuses={(columns || []).map(c => c.status).filter(Boolean)} />
       <View style={styles.cardActions}>
-        {previous ? <TouchableOpacity style={styles.iconBtn} onPress={() => onMove(task, previous)}><Text style={styles.iconBtnText}>◀</Text></TouchableOpacity> : null}
-        {next ? <TouchableOpacity style={styles.iconBtn} onPress={() => onMove(task, next)}><Text style={styles.iconBtnText}>▶</Text></TouchableOpacity> : null}
+        {previous ? <TouchableOpacity style={styles.iconBtn} accessibilityLabel="Voltar etapa" onPress={() => onMove(task, previous)}><Text style={styles.iconBtnText}>◀</Text></TouchableOpacity> : null}
+        {next ? <TouchableOpacity style={styles.iconBtn} accessibilityLabel="Avançar etapa" onPress={() => onMove(task, next)}><Text style={styles.iconBtnText}>▶</Text></TouchableOpacity> : null}
         {!task.aiAgent ? <TouchableOpacity style={styles.iconBtn} onPress={() => onAssign(task)}><Text style={styles.iconBtnText}>Atribuir IA</Text></TouchableOpacity> : null}
         {onEdit && task.taskStatus ? <TouchableOpacity style={styles.iconBtn} onPress={() => onEdit(task)}><Text style={styles.iconBtnText}>Editar</Text></TouchableOpacity> : null}
       </View>
@@ -71,19 +71,19 @@ const TicketCard = ({task, columns, onMove, onAssign, onOpen, onEdit}) => {
 };
 
 const TicketRow = ({row, onOpen, onAssign, onEdit}) => {
-  const {styles} = useTicketStyles();
+  const {styles, compact} = useTicketStyles({responsive: true});
   const {task, column} = row;
   return (
     <TouchableOpacity style={styles.row} onPress={() => onOpen(task)}>
       <View style={styles.rowMain}>
-        <Text style={styles.cardTitle} numberOfLines={1}>{task.name || `#${idOf(task)}`}</Text>
-        <Text style={styles.cardMeta} numberOfLines={1}>
+        <Text style={styles.cardTitle} numberOfLines={compact ? 3 : 1}>{task.name || `#${idOf(task)}`}</Text>
+        <Text style={styles.cardMeta} numberOfLines={compact ? 2 : 1}>
           {[personName(task.client), timeAgo(task.alterDate)].filter(Boolean).join(' · ')}
         </Text>
         <Badges task={task} statuses={column.status ? [column.status] : []} />
       </View>
       <View style={[styles.stagePill, column.color ? {borderColor: column.color} : null]}>
-        <Text style={styles.stagePillText} numberOfLines={1}>{column.title}</Text>
+        <Text style={styles.stagePillText} numberOfLines={1}>{compact ? stageLabel(column.title) : column.title}</Text>
       </View>
       <View style={styles.rowActions}>
         {!task.aiAgent ? <TouchableOpacity style={styles.iconBtn} onPress={() => onAssign(task)}><Text style={styles.iconBtnText}>Atribuir IA</Text></TouchableOpacity> : null}
@@ -95,7 +95,7 @@ const TicketRow = ({row, onOpen, onAssign, onEdit}) => {
 
 export default function TicketFunnelPage({type = 'relationship', initialView = 'kanban'}) {
   const navigation = useNavigation();
-  const {styles, palette} = useTicketStyles();
+  const {styles, palette, compact} = useTicketStyles({responsive: true});
   const {showError, showSuccess} = useToastMessage();
   const peopleStore = useStore('people');
   const authStore = useStore('auth');
@@ -182,23 +182,51 @@ export default function TicketFunnelPage({type = 'relationship', initialView = '
     </TouchableOpacity>
   );
 
+  const heading = (
+    <View style={styles.headerText}>
+      <Text style={styles.title}>{view === 'list' ? meta.listTitle : meta.title}</Text>
+      <Text style={styles.subtitle}>{`${tickets.length} ${meta.counter} · ${triage.length} em triagem pela IA`}</Text>
+    </View>
+  );
+  const viewToggle = (
+    <View style={styles.viewToggle}>
+      {viewButton('kanban', 'Kanban')}
+      {viewButton('list', 'Lista')}
+    </View>
+  );
+  const addButton = isOpportunity ? (
+    <TouchableOpacity style={styles.primaryBtn} accessibilityLabel="Nova oportunidade" onPress={() => editor.current?.openAdd()}>
+      <Text style={styles.primaryBtnText}>{compact ? '+ Nova' : 'Nova oportunidade'}</Text>
+    </TouchableOpacity>
+  ) : null;
+  const searchInput = (
+    <TextInput style={styles.search} value={search} onChangeText={setSearch} placeholder="Buscar cliente ou título" placeholderTextColor={palette.placeholder} />
+  );
+  // Phones show the default stages in Portuguese; wider screens keep the registered name.
+  const titleOf = column => (compact ? stageLabel(column.title) : column.title);
+
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <View style={styles.headerText}>
-          <Text style={styles.title}>{view === 'list' ? meta.listTitle : meta.title}</Text>
-          <Text style={styles.subtitle}>{`${tickets.length} ${meta.counter} · ${triage.length} em triagem pela IA`}</Text>
-        </View>
-        <View style={styles.viewToggle}>
-          {viewButton('kanban', 'Kanban')}
-          {viewButton('list', 'Lista')}
-        </View>
-        {isOpportunity ? (
-          <TouchableOpacity style={styles.primaryBtn} onPress={() => editor.current?.openAdd()}>
-            <Text style={styles.primaryBtnText}>Nova oportunidade</Text>
-          </TouchableOpacity>
-        ) : null}
-        <TextInput style={styles.search} value={search} onChangeText={setSearch} placeholder="Buscar cliente ou título" placeholderTextColor={palette.placeholder} />
+        {compact ? (
+          <>
+            <View style={styles.headerRow}>
+              {heading}
+              {viewToggle}
+            </View>
+            <View style={styles.headerRow}>
+              {searchInput}
+              {addButton}
+            </View>
+          </>
+        ) : (
+          <>
+            {heading}
+            {viewToggle}
+            {addButton}
+            {searchInput}
+          </>
+        )}
       </View>
       {loading ? (
         <ActivityIndicator style={styles.spinner} />
@@ -210,7 +238,7 @@ export default function TicketFunnelPage({type = 'relationship', initialView = '
             </TouchableOpacity>
             {columns.map(column => (
               <TouchableOpacity key={column.key} onPress={() => setStage(column.key)} style={[styles.viewBtn, stage === column.key ? styles.viewBtnActive : null]}>
-                <Text style={[styles.viewBtnText, stage === column.key ? styles.viewBtnTextActive : null]}>{`${column.title} (${column.tasks.length})`}</Text>
+                <Text style={[styles.viewBtnText, stage === column.key ? styles.viewBtnTextActive : null]}>{`${titleOf(column)} (${column.tasks.length})`}</Text>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -226,7 +254,7 @@ export default function TicketFunnelPage({type = 'relationship', initialView = '
           {columns.map(column => (
             <View key={column.key} style={[styles.column, column.color ? {borderTopColor: column.color} : null]}>
               <View style={styles.columnHeader}>
-                <Text style={styles.columnTitle}>{column.title}</Text>
+                <Text style={styles.columnTitle}>{titleOf(column)}</Text>
                 <Text style={styles.columnCount}>{column.tasks.length}</Text>
               </View>
               <ScrollView style={styles.columnBody}>

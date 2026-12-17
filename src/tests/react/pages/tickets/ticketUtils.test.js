@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 
-const {aiAttending, buildColumns, contractLabel, listRows, neighbourStatus, normalizeView, personName, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
+const {aiAttending, buildColumns, contractLabel, listRows, neighbourStatus, normalizeView, personName, stageLabel, timeAgo, viewStorageKey} = require('../../../../react/pages/tickets/ticketUtils');
 
 const statuses = [
   {'@id': '/statuses/30', status: 'ganho', realStatus: 'closed'},
@@ -89,4 +89,12 @@ test('aiAttending: the AI badge only on open requests (app-community#1831)', () 
   assert.equal(aiAttending({aiAgent: 'auto', taskStatus: '/statuses/20'}, statuses), true);
   assert.equal(aiAttending({aiAgent: 'auto', taskStatus: '/statuses/99'}, statuses), true, 'unknown status: still shown');
   assert.equal(aiAttending({aiAgent: null, taskStatus: {realStatus: 'open'}}), false);
+});
+
+test('stageLabel translates the default stages and keeps custom names', () => {
+  assert.equal(stageLabel('open'), 'Aberto');
+  assert.equal(stageLabel('Pending'), 'Pendente');
+  assert.equal(stageLabel('Triagem IA'), 'Triagem IA');
+  assert.equal(stageLabel('constructor'), 'constructor');
+  assert.equal(stageLabel(null), '');
 });

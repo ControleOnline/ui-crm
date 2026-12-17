@@ -5,6 +5,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 
 import AnimatedModal from '@controleonline/ui-common/src/react/components/AnimatedModal';
 import { colors } from '@controleonline/../../src/styles/colors';
+import ModalCloseButton from './ModalCloseButton';
 import styles from '../index.styles';
 
 const getSelectModalEmptyConfig = title => {
@@ -92,11 +93,7 @@ const SelectModal = ({
       <View style={styles.selectModalContent}>
         <View style={styles.selectModalHeader}>
           <Text style={styles.selectModalTitle}>{title}</Text>
-          <TouchableOpacity
-            onPress={() => setVisible(false)}
-            style={styles.closeButton}>
-            <Icon name="times" size={20} color="#7f8c8d" />
-          </TouchableOpacity>
+          <ModalCloseButton onPress={() => setVisible(false)} />
         </View>
 
         {itemsToRender.length === 0 ? (
