@@ -28,7 +28,7 @@ const MaintenanceSection = () => {
   const {
     mainCompany,
     mainCompanyLabel,
-    hasMainCompanyAccess,
+    hasDefaultCompanyAccess,
     isMainCompanySelected,
     isSaving,
     peopleActions,
@@ -49,14 +49,14 @@ const MaintenanceSection = () => {
   }, [mainCompany?.configs]);
 
   const editable =
-    hasMainCompanyAccess &&
+    hasDefaultCompanyAccess &&
     !!mainCompany?.id &&
     isMainCompanySelected &&
     !isSaving;
 
   const saveRoutines = useCallback(
     async (nextRoutines = routines) => {
-    if (!hasMainCompanyAccess || !mainCompany?.id || !isMainCompanySelected) {
+    if (!hasDefaultCompanyAccess || !mainCompany?.id || !isMainCompanySelected) {
       showError(
         `Abra a empresa principal (${mainCompanyLabel}) para editar as rotinas.`,
       );
@@ -96,7 +96,7 @@ const MaintenanceSection = () => {
     [
       mainCompany?.id,
       mainCompanyLabel,
-      hasMainCompanyAccess,
+      hasDefaultCompanyAccess,
       isMainCompanySelected,
       peopleActions,
       routines,
@@ -136,7 +136,7 @@ const MaintenanceSection = () => {
         {`Essas rotinas ficam gravadas na empresa principal (${mainCompanyLabel}) e o cron geral tenta executa-las a cada minuto.`}
       </Text>
 
-      {!isMainCompanySelected && hasMainCompanyAccess && (
+      {!isMainCompanySelected && hasDefaultCompanyAccess && (
         <Text style={localStyles.helperText}>
           Abra a empresa principal para editar a agenda. Fora dela esta tela
           fica somente para consulta.
