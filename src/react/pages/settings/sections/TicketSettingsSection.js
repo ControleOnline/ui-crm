@@ -15,6 +15,7 @@ import GeneralSettingsSection from '../GeneralSettingsSection';
 import AttendanceSettings from './AttendanceSettings';
 import ReplyIdentificationSettings from './ReplyIdentificationSettings';
 import ReopenDaysSettings from './ReopenDaysSettings';
+import AiResumeSettings from './AiResumeSettings';
 import {useGeneralSettingsConfig} from '../GeneralSettings.shared';
 
 const STRATEGIES = [
@@ -124,6 +125,12 @@ export default function TicketSettingsSection() {
         title="Identificação nas respostas"
         description="Coloca no início de cada resposta enviada ao cliente (WhatsApp e e-mail) quem respondeu: a IA ou o analista.">
         <ReplyIdentificationSettings value={settings.identification} onSave={patch => save({identification: patch})} palette={palette} styles={styles} Choice={Choice} />
+      </GeneralSettingsSection>
+
+      <GeneralSettingsSection
+        title="IA reassume chamado pendente"
+        description="Chamado passado para uma pessoa e sem resposta ao cliente: a IA volta a atender pelo tempo ou pelo número de mensagens configurado, e o escalonamento recebe push.">
+        <AiResumeSettings value={settings.ai_resume} employees={employees} onSave={ai_resume => save({ai_resume})} palette={palette} styles={styles} Choice={Choice} />
       </GeneralSettingsSection>
 
       <GeneralSettingsSection
