@@ -5,7 +5,7 @@ import useCompact from '../../hooks/useCompact';
 
 /*
  * @agents Ticket funnel/modal styles. Colors come only from the theme (useChatPalette → theme store +
- * company theme); no color literals here (agents-mcp code-quality: theme tokens only).
+ * company theme); no color literals here (agents-brain-community code-quality: theme tokens only).
  */
 const baseStyles = p => ({
   root: {flex: 1, backgroundColor: p.background},
