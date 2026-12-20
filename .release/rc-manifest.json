@@ -1,18 +1,26 @@
 {
-  "version": "1.0.114",
+  "version": "1.0.116",
   "rc": 1,
-  "branch": "rc/1.0.114-rc.1",
-  "baseMaster": "b0ac70686a5a6ac771560988e08b6bac52b3f6df",
-  "baseTag": "v1.0.113",
+  "branch": "rc/1.0.116-rc.1",
+  "baseMaster": "ef8f4d0ad14e5a6a3f5668f180dc6b47a4f6d439",
+  "baseTag": "v1.0.115",
   "tasks": [
-    214
+    145
   ],
-  "taskRepository": "ControleOnline/api-platform-mcp",
+  "taskRepository": "ControleOnline/ui-crm",
   "frozen": true,
+  "integration": [
+    {
+      "task": 145,
+      "branch": "task-145",
+      "taskHead": "f50481f103ca9cb1c5ed441b5723eb468602813d",
+      "mergeCommit": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
+    }
+  ],
   "repositories": {
-    "ControleOnline/ui-crm": "0daff5871ef66deb7b43ef107410cb94512abfc0"
+    "ControleOnline/ui-crm": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
   },
   "validation": {
-    "rc1": "IA #214: encerra na confirmacao do cliente, mesmo assunto reabre/continua e assunto novo cria; IA reassume chamado pendente com humano (tempo/mensagens configuraveis) e push de escalonamento com link. Delta unico task-214 sobre master."
+    "rc1": "#145: rename agents-mcp -> agents-brain-community in AGENTS.md, worker actions and a code comment; text-only, QA+Security accepted. Single task-145 delta over master."
   }
 }
