@@ -100,3 +100,27 @@ describe('generalSettings shared helpers', () => {
     assert.equal(html.includes('</script><script>alert(1)</script>'), false);
   });
 });
+
+const {
+  isLabelPrinterChangeAllowed,
+  LABEL_PRINT_ALLOW_PRINTER_CHANGE_CONFIG_KEY,
+} = require('../../../../react/pages/settings/labelPrinterChangeConfig');
+
+describe('label printer change company rule (ui-ppc#114)', () => {
+  it('uses the key read by the ui-ppc labels modal', () => {
+    assert.equal(LABEL_PRINT_ALLOW_PRINTER_CHANGE_CONFIG_KEY, 'label-print-allow-printer-change');
+  });
+
+  it('is off by default', () => {
+    assert.equal(isLabelPrinterChangeAllowed(undefined), false);
+    assert.equal(isLabelPrinterChangeAllowed({}), false);
+    assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': false}), false);
+    assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': '0'}), false);
+  });
+
+  it('is on only with a stored truthy value', () => {
+    assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': true}), true);
+    assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': 'true'}), true);
+    assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': '"1"'}), true);
+  });
+});
