@@ -30,6 +30,7 @@ import {
   useGeneralSettingsStyles,
 } from '../GeneralSettings.styles';
 import GeneralSettingsSection from '../GeneralSettingsSection';
+import LabelPrinterChangeSetting from './LabelPrinterChangeSetting';
 import {
   normalizeTextConfigValue,
   ORDER_PRINT_DEVICES_CONFIG_KEY,
@@ -301,6 +302,12 @@ const OrderPrintSection = () => {
           impressões de pedido.
         </Text>
       </View>
+
+      {/* Mercado Livre labels modal (ui-ppc#114): company rule, kept with the other print settings. */}
+      <LabelPrinterChangeSetting
+        effectiveCompanyConfigs={effectiveCompanyConfigs}
+        saveConfigs={saveConfigs}
+      />
     </GeneralSettingsSection>
   );
 };
