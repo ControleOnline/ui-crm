@@ -1,26 +1,25 @@
 {
-  "version": "1.0.116",
+  "version": "1.0.120",
   "rc": 1,
-  "branch": "rc/1.0.116-rc.1",
+  "branch": "rc/1.0.120-rc.1",
   "baseMaster": "ef8f4d0ad14e5a6a3f5668f180dc6b47a4f6d439",
   "baseTag": "v1.0.115",
+  "baseStaging": "46ef916bd8aa29e03991e11015f16a05190bf65b",
   "tasks": [
-    145
+    150
   ],
   "taskRepository": "ControleOnline/ui-crm",
   "frozen": true,
-  "integration": [
-    {
-      "task": 145,
-      "branch": "task-145",
-      "taskHead": "f50481f103ca9cb1c5ed441b5723eb468602813d",
-      "mergeCommit": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
-    }
-  ],
   "repositories": {
-    "ControleOnline/ui-crm": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
+    "ControleOnline/ui-crm": "ecab796abd01f8f5927d34865fcfad013c9fc61f"
   },
+  "sources": {
+    "task-150": "582c3a1+98ab8bb"
+  },
+  "preservedTasks": [
+    145
+  ],
   "validation": {
-    "rc1": "#145: rename agents-mcp -> agents-brain-community in AGENTS.md, worker actions and a code comment; text-only, QA+Security accepted. Single task-145 delta over master."
+    "rc1": "#150 (Manager switch for ui-ppc#114). Base = staging 46ef916 (rc/1.0.116-rc.1) + cherry-pick -x 582c3a1 + 98ab8bb (PRs #151/#152), clean. All 7 changed files are byte-identical to the QA/Security/Design-UX accepted dev tip 953a665 (1.0.119). The .release/rc-manifest.json change from the #151 dev merge is NOT carried. Version 1.0.120 (npm latest 1.0.119)."
   }
 }
