@@ -124,3 +124,39 @@ describe('label printer change company rule (ui-ppc#114)', () => {
     assert.equal(isLabelPrinterChangeAllowed({'label-print-allow-printer-change': '"1"'}), true);
   });
 });
+
+const {
+  LABEL_PRINTER_CHANGE_DEFAULTS,
+  labelPrinterChangeText,
+} = require('../../../../react/pages/settings/labelPrinterChangeTexts');
+
+describe('label printer change texts (ui-ppc#114)', () => {
+  it('reads the configs translation store', () => {
+    const calls = [];
+    const translate = (store, type, key) => {
+      calls.push([store, type, key]);
+      return 'Pode trocar a impressora';
+    };
+    assert.equal(
+      labelPrinterChangeText('label', 'labelPrintAllowPrinterChange', translate),
+      'Pode trocar a impressora',
+    );
+    assert.deepEqual(calls, [['configs', 'label', 'labelPrintAllowPrinterChange']]);
+  });
+
+  it('falls back to pt-BR when the store answers the formatted key or nothing', () => {
+    assert.equal(
+      labelPrinterChangeText('label', 'labelPrintAllowPrinterChange', () => 'Label Print Allow Printer Change'),
+      'Operador pode trocar de impressora',
+    );
+    assert.equal(labelPrinterChangeText('option', 'enabled', () => 'Enabled'), 'Ativada');
+    assert.equal(labelPrinterChangeText('option', 'disabled', () => ''), 'Desativada');
+    assert.equal(labelPrinterChangeText('option', 'disabled', null), 'Desativada');
+  });
+
+  it('keeps every default under the 255 characters of the translation column', () => {
+    Object.values(LABEL_PRINTER_CHANGE_DEFAULTS).forEach(group =>
+      Object.values(group).forEach(text => assert.ok(text.length <= 255, text)),
+    );
+  });
+});
