@@ -16,15 +16,14 @@ import {
   isLabelPrinterChangeAllowed,
   LABEL_PRINT_ALLOW_PRINTER_CHANGE_CONFIG_KEY,
 } from '../labelPrinterChangeConfig';
-
-const TITLE = 'Operador pode trocar de impressora';
-const HELP =
-  'Ligado: na tela de etiquetas o operador escolhe onde imprimir. Desligado (padrão): a etiqueta vai direto para a impressora do aparelho, sem perguntar.';
+import {labelPrinterChangeText} from '../labelPrinterChangeTexts';
 
 const LabelPrinterChangeSetting = ({effectiveCompanyConfigs, saveConfigs}) => {
   const localStyles = useGeneralSettingsStyles();
   const themePalette = useGeneralSettingsPalette();
   const [enabled, setEnabled] = useState(false);
+  const title = labelPrinterChangeText('label', 'labelPrintAllowPrinterChange');
+  const help = labelPrinterChangeText('tooltip', 'labelPrintAllowPrinterChange');
 
   useEffect(() => {
     setEnabled(isLabelPrinterChangeAllowed(effectiveCompanyConfigs));
@@ -48,17 +47,17 @@ const LabelPrinterChangeSetting = ({effectiveCompanyConfigs, saveConfigs}) => {
   return (
     <View style={localStyles.settingRow}>
       <View style={[localStyles.settingCopy, localStyles.sectionTitleRow]}>
-        <Text style={localStyles.statusLabel}>{TITLE}</Text>
+        <Text style={localStyles.statusLabel}>{title}</Text>
         <DefaultTooltip
           accentColor={themePalette.iconInfo}
-          message={HELP}
+          message={help}
           style={localStyles.sectionTitleHelp}
-          title={TITLE}
+          title={title}
         />
       </View>
       <TouchableOpacity
         accessibilityRole="switch"
-        accessibilityLabel={TITLE}
+        accessibilityLabel={title}
         accessibilityState={{checked: enabled}}
         activeOpacity={0.85}
         onPress={toggle}
@@ -68,7 +67,7 @@ const LabelPrinterChangeSetting = ({effectiveCompanyConfigs, saveConfigs}) => {
         ]}>
         <Icon name={enabled ? 'check-circle' : 'block'} size={16} color={chipColor} />
         <Text style={[localStyles.statusChipText, {color: chipColor}]}>
-          {enabled ? 'Ativada' : 'Desativada'}
+          {labelPrinterChangeText('option', enabled ? 'enabled' : 'disabled')}
         </Text>
       </TouchableOpacity>
     </View>
