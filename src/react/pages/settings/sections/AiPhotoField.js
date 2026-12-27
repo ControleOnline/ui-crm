@@ -11,6 +11,7 @@ import UserAvatar from '@controleonline/ui-common/src/react/components/UserAvata
 import {resolveFileImageUrl} from '@controleonline/ui-common/src/react/utils/fileUrl';
 import DefaultUpload from '@controleonline/ui-default/src/react/components/upload/DefaultUpload';
 import {extractFileId} from '@controleonline/ui-default/src/react/components/upload/fileUpload';
+import {aiPhotoText as tx} from './aiPhotoTexts';
 
 const idOf = value => {
   const id = Number(String(value?.id || value?.['@id'] || value || '').replace(/\D+/g, ''));
@@ -51,15 +52,15 @@ export default function AiPhotoField({aiPeopleId, aiName, palette, styles}) {
     const type = String(file?.type || '').toLowerCase();
     const name = String(file?.name || '').toLowerCase();
     if (!type.startsWith('image/') && !/\.(png|jpe?g|webp)$/.test(name)) {
-      throw new Error('Escolha uma imagem (PNG, JPG ou WEBP).');
+      throw new Error(tx('message', 'aiPhotoInvalidType'));
     }
-    if (!mediaTypeId) throw new Error('Não foi possível enviar a foto da IA.');
+    if (!mediaTypeId) throw new Error(tx('message', 'aiPhotoUploadError'));
     return peopleActions.uploadPeopleMedia({people: `/people/${peopleId}`, mediaTypeId, file});
   }, [mediaTypeId, peopleActions, peopleId]);
 
   const attachFile = useCallback(async file => {
     const fileId = extractFileId(file);
-    if (!fileId || !mediaTypeId) throw new Error('Não foi possível vincular a foto da IA.');
+    if (!fileId || !mediaTypeId) throw new Error(tx('message', 'aiPhotoAttachError'));
     return peopleActions.savePeopleMedia({
       id: media?.id || media?.['@id'],
       people: `/people/${peopleId}`,
@@ -69,14 +70,14 @@ export default function AiPhotoField({aiPeopleId, aiName, palette, styles}) {
   }, [media, mediaTypeId, peopleActions, peopleId]);
 
   if (!peopleId) {
-    return <Text style={styles.hint || {color: palette.textMuted}}>Salve o nome da IA para poder enviar a foto.</Text>;
+    return <Text style={styles.hint || {color: palette.textMuted}}>{tx('message', 'aiPhotoSaveNameFirst')}</Text>;
   }
 
   return (
     <View style={{flexDirection: 'row', alignItems: 'center', gap: 12}}>
       <UserAvatar
         imageUrl={imageUrl}
-        name={aiName || 'IA'}
+        name={aiName || tx('label', 'aiFallback')}
         size={56}
         backgroundColor={palette.badgeBackground || palette.cardBackground}
         borderColor={palette.primary}
@@ -95,17 +96,17 @@ export default function AiPhotoField({aiPeopleId, aiName, palette, styles}) {
         attachments={media ? [media] : []}
         acceptedTypes="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
         fileType="image"
-        fileTypeLabel="imagem"
-        title="foto da IA"
-        triggerLabel="Enviar foto da IA"
-        managerTitle="Foto da IA"
-        searchPlaceholder="Buscar imagem"
-        uploadButtonLabel="Enviar nova"
-        emptyAttachmentLabel="Nenhuma foto vinculada."
-        emptyLibraryLabel="Nenhuma imagem encontrada."
-        uploadSuccessMessage="Foto da IA atualizada."
-        attachSuccessMessage="Foto da IA vinculada."
-        removeSuccessMessage="Foto da IA removida."
+        fileTypeLabel={tx('label', 'aiPhotoFileType')}
+        title={tx('label', 'aiPhotoNoun')}
+        triggerLabel={tx('button', 'aiPhotoSendLong')}
+        managerTitle={tx('title', 'aiPhoto')}
+        searchPlaceholder={tx('label', 'aiPhotoSearch')}
+        uploadButtonLabel={tx('button', 'aiPhotoUploadNew')}
+        emptyAttachmentLabel={tx('label', 'aiPhotoNoneLinked')}
+        emptyLibraryLabel={tx('label', 'aiPhotoNoImages')}
+        uploadSuccessMessage={tx('message', 'aiPhotoUpdated')}
+        attachSuccessMessage={tx('message', 'aiPhotoLinked')}
+        removeSuccessMessage={tx('message', 'aiPhotoRemoved')}
         showInlineContent={false}
         uploadResultAlreadyAttached
         onAttachFile={attachFile}
@@ -117,14 +118,14 @@ export default function AiPhotoField({aiPeopleId, aiName, palette, styles}) {
         renderTrigger={({disabled, openManager, uploading}) => (
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel="Enviar foto da IA"
+            accessibilityLabel={tx('button', 'aiPhotoSendLong')}
             disabled={disabled}
             onPress={openManager}
             style={{paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, borderColor: palette.cardBorder || palette.primary}}>
             {uploading ? (
               <ActivityIndicator size="small" color={palette.primary} />
             ) : (
-              <Text style={{color: palette.linkText || palette.primary, fontWeight: '700'}}>{media ? 'Trocar foto' : 'Enviar foto'}</Text>
+              <Text style={{color: palette.linkText || palette.primary, fontWeight: '700'}}>{media ? tx('button', 'aiPhotoChange') : tx('button', 'aiPhotoSend')}</Text>
             )}
           </TouchableOpacity>
         )}

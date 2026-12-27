@@ -8,6 +8,7 @@
 import React, {useEffect, useState} from 'react';
 import {Text, TextInput, TouchableOpacity, View} from 'react-native';
 import AiPhotoField from './AiPhotoField';
+import {aiPhotoText} from './aiPhotoTexts';
 
 const FIRST = [
   {value: 'ai', label: 'IA primeiro (encaminha para uma pessoa quando precisar)'},
@@ -41,7 +42,7 @@ export default function AttendanceSettings({type, value, onSave, palette, styles
       ))}
       <Text style={[styles.sectionTitle, {marginTop: 8}]}>Nome da IA</Text>
       <TextInput style={input} value={name} onChangeText={setName} maxLength={60} placeholder="Vazio = nome fantasia da empresa" placeholderTextColor={palette.inputPlaceholderText || palette.textMuted} />
-      <Text style={styles.sectionTitle}>Foto da IA</Text>
+      <Text style={styles.sectionTitle}>{aiPhotoText('title', 'aiPhoto')}</Text>
       <AiPhotoField aiPeopleId={value?.ai_people} aiName={value?.ai_name} palette={palette} styles={styles} />
       <Text style={styles.sectionTitle}>Mensagem de boas-vindas</Text>
       <TextInput
