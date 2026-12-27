@@ -3,9 +3,12 @@
  * the AI's name (the AI is a person of the company; empty = the company's trade name, app-community#1771)
  * and the welcome message sent in
  * its name. Saved with PUT /tickets/settings {attendance: {[type]: {first, ai_name, welcome}}}.
+ * "Foto da IA" (ui-crm#154) is the avatar of the AI person (`ai_people`), saved at once by AiPhotoField.
  */
 import React, {useEffect, useState} from 'react';
 import {Text, TextInput, TouchableOpacity, View} from 'react-native';
+import AiPhotoField from './AiPhotoField';
+import {aiPhotoText} from './aiPhotoTexts';
 
 const FIRST = [
   {value: 'ai', label: 'IA primeiro (encaminha para uma pessoa quando precisar)'},
@@ -39,6 +42,8 @@ export default function AttendanceSettings({type, value, onSave, palette, styles
       ))}
       <Text style={[styles.sectionTitle, {marginTop: 8}]}>Nome da IA</Text>
       <TextInput style={input} value={name} onChangeText={setName} maxLength={60} placeholder="Vazio = nome fantasia da empresa" placeholderTextColor={palette.inputPlaceholderText || palette.textMuted} />
+      <Text style={styles.sectionTitle}>{aiPhotoText('title', 'aiPhoto')}</Text>
+      <AiPhotoField aiPeopleId={value?.ai_people} aiName={value?.ai_name} palette={palette} styles={styles} />
       <Text style={styles.sectionTitle}>Mensagem de boas-vindas</Text>
       <TextInput
         style={[input, {minHeight: 70, textAlignVertical: 'top'}]}

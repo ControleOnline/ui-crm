@@ -27,3 +27,7 @@ jobs:
 
       - name: Run focused opportunity status tests
         run: node --test src/tests/react/utils/opportunityStatusFilter.test.cjs
+
+      - name: Run general settings tests
+        # Covers the Manager settings helpers, incl. the labels printer switch (ui-ppc#114).
+        run: npm run test:general-settings

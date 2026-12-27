@@ -1,26 +1,30 @@
 {
-  "version": "1.0.116",
+  "version": "1.0.123",
   "rc": 1,
-  "branch": "rc/1.0.116-rc.1",
-  "baseMaster": "ef8f4d0ad14e5a6a3f5668f180dc6b47a4f6d439",
-  "baseTag": "v1.0.115",
+  "branch": "rc/1.0.123-rc.1",
+  "baseStaging": "625cc7e5eb748651ade6f8c8f49e745d1a67bbf5",
+  "baseMaster": "d4591d9d28daa8175706cc38b9bb4d0bb2c59efd",
   "tasks": [
-    145
+    154
+  ],
+  "coveredIssues": [
+    "ControleOnline/app-community#2141"
   ],
   "taskRepository": "ControleOnline/ui-crm",
   "frozen": true,
-  "integration": [
-    {
-      "task": 145,
-      "branch": "task-145",
-      "taskHead": "f50481f103ca9cb1c5ed441b5723eb468602813d",
-      "mergeCommit": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
-    }
-  ],
   "repositories": {
-    "ControleOnline/ui-crm": "973344d8ce69a57280e90c6f960b4adf7e4295f2"
+    "ControleOnline/ui-crm": "5864ccabf6e4550c4016f090506c8a62b4c95833"
   },
-  "validation": {
-    "rc1": "#145: rename agents-mcp -> agents-brain-community in AGENTS.md, worker actions and a code comment; text-only, QA+Security accepted. Single task-145 delta over master."
-  }
+  "sources": {
+    "task-154": [
+      "6e339d0",
+      "1574ad1"
+    ]
+  },
+  "preservedTasks": [
+    150
+  ],
+  "validation": "Base = staging 625cc7e (rc/1.0.120-rc.1) + cherry-pick -x 6e339d0 + 1574ad1; package.json version conflict resolved to staging side. All 4 changed files blob-identical to accepted dev tip 2967bef (1.0.122). Version 1.0.123 (npm latest 1.0.122).",
+  "policy": "agents-brain-community#534 (Working + gates complete -> homologation); gates QA+Security+Design/UX accepted on app-community#2141",
+  "force_deploy": true
 }
