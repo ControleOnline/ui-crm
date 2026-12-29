@@ -8,7 +8,7 @@ import {Picker} from '@react-native-picker/picker';
 
 import css from '@controleonline/ui-orders/src/react/css/orders';
 import {useStore} from '@store';
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 
 import {
   useGeneralSettingsPalette,

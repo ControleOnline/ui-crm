@@ -9,7 +9,7 @@ import {ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native
 import {useStore} from '@store';
 import AppMenuGrid from '@controleonline/ui-layout/src/react/components/AppMenuGrid';
 
-import useChatPalette from '../../components/conversation/useChatPalette';
+import useChatPalette from '@controleonline/ui-tasks/src/react/components/conversation/useChatPalette';
 
 const FALLBACK_TILES = [
   {

@@ -8,7 +8,7 @@ import ProviderSelectModal from './components/ProviderSelectModal';
 import SelectModal from './components/SelectModal';
 import useCrmData from './hooks/useCrmData';
 import useOpportunityForms from './hooks/useOpportunityForms';
-import useToastMessage from '../../hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 import { getDaysArray, getMonthsArray } from '../../utils/opportunityDate';
 
 /**
