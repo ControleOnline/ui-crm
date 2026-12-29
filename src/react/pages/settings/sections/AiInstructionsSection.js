@@ -8,7 +8,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, Text, TextInput, TouchableOpacity, View} from 'react-native';
 
 import {api} from '@controleonline/ui-common/src/api';
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 
 import {useGeneralSettingsPalette, useGeneralSettingsStyles} from '../GeneralSettings.styles';
 import GeneralSettingsSection from '../GeneralSettingsSection';

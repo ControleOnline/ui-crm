@@ -2,13 +2,13 @@ import Comissions from '@controleonline/ui-crm/src/react/pages/comissions';
 import SellerCommissionsPage from '@controleonline/ui-crm/src/react/pages/comissions/SellerCommissionsPage';
 import RoyaltiesPayablePage from '@controleonline/ui-crm/src/react/pages/royalties/RoyaltiesPayablePage';
 import RoyaltiesReceivablePage from '@controleonline/ui-crm/src/react/pages/royalties/ReceivablePage';
+import tasksRoutes from '@controleonline/ui-tasks/src/react/router/routes';
 import CrmIndex from '@controleonline/ui-crm/src/react/pages/crm/index';
 import ProposalsPage from '../pages/proposals';
 import CrmConversation from '../pages/crm/conversation';
 import GeneralSettings from '../pages/settings/GeneralSettings';
-import McpPage from '../pages/mcp/McpPage';
 import ProposalDetails from '../pages/proposals/ProposalDetails';
-import {CrmFunnelPage, SupportFunnelPage} from '../pages/tickets/TicketFunnelPage';
+import {CrmFunnelPage} from '../pages/tickets/TicketFunnelPage';
 import TicketConversationPage from '../pages/tickets/TicketConversationPage';
 
 const crmRoutes = [
@@ -124,19 +124,6 @@ const crmRoutes = [
     },
   },
   {
-    name: 'McpPage',
-    component: McpPage,
-    path: 'support',
-    options: {
-      showCompanyFilter: true,
-      showBottomToolBar: true,
-      headerShown: true,
-      headerBackVisible: true,
-      companyFilterMode: 'icon',
-      title: 'Solicitações',
-    },
-  },
-  {
     name: 'CrmConversation',
     component: CrmConversation,
     options: {
@@ -160,34 +147,10 @@ const crmRoutes = [
       title: 'Funil comercial',
     },
   },
-  {
-    // Requests screen, type support (kanban/list switch, app-community#1774).
-    name: 'SupportFunnel',
-    component: SupportFunnelPage,
-    path: 'ai',
-    options: {
-      showCompanyFilter: true,
-      showBottomToolBar: true,
-      headerShown: true,
-      headerBackVisible: true,
-      companyFilterMode: 'icon',
-      title: 'Atendimento de suporte',
-    },
-  },
-  {
-    // The one request detail for every type (CrmConversation is an alias): conversation, notes, AI, type sections.
-    name: 'TicketConversation',
-    component: TicketConversationPage,
-    path: 'ticket/:taskId',
-    options: {
-      showCompanyFilter: true,
-      showBottomToolBar: true,
-      headerShown: true,
-      headerBackVisible: true,
-      companyFilterMode: 'icon',
-      title: 'Atendimento',
-    },
-  },
+  // Request screens live in ui-tasks; here the detail also shows the commercial sections.
+  ...tasksRoutes.map(route =>
+    route.name === 'TicketConversation' ? {...route, component: TicketConversationPage} : route,
+  ),
 ];
 
 export default crmRoutes;

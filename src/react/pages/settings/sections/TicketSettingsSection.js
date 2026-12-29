@@ -8,8 +8,8 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, Text, TouchableOpacity, View} from 'react-native';
 
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
-import {fetchTicketSettings, saveTicketSettings} from '../../../components/conversation/requestApi';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
+import {fetchTicketSettings, saveTicketSettings} from '@controleonline/ui-tasks/src/react/components/conversation/requestApi';
 import {useGeneralSettingsPalette, useGeneralSettingsStyles} from '../GeneralSettings.styles';
 import GeneralSettingsSection from '../GeneralSettingsSection';
 import AttendanceSettings from './AttendanceSettings';

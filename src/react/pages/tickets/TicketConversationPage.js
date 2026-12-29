@@ -1,16 +1,14 @@
 /*
- * @agents /ticket/:taskId — the one detail of a request, for every type (app-community#1774), opened from
- * the requests screen, a push notification or the old CrmConversation route. The shared analyst workspace
- * (TicketWorkspace) plus the sections of the request type: relationship (CRM) sends the client's proposals
- * and contracts and shows his marketing events; support has none (no access to proposals or contracts).
+ * @agents /ticket/:taskId with the commercial sections. The detail lives in ui-tasks (TicketConversationPage);
+ * ui-crm only adds what belongs to relationship requests: the client's proposals and contracts to send and
+ * his marketing events. Support has none (no access to proposals or contracts), app-community#1774.
  */
 import React from 'react';
-import {useRoute} from '@react-navigation/native';
+import TicketConversationPage from '@controleonline/ui-tasks/src/react/pages/tickets/TicketConversationPage';
 import MarketingEventsSection from '../crm/components/MarketingEventsSection';
 import ContractsSection from './ContractsSection';
-import TicketWorkspace from './TicketWorkspace';
 
-const {idOf} = require('../mcp/mcpChatUtils');
+const {idOf} = require('@controleonline/ui-tasks/src/react/pages/mcp/mcpChatUtils');
 
 // Commercial requests: proposals / contracts to send and the client's marketing events.
 // Support: nothing extra (no access to proposals or contracts).
@@ -26,9 +24,6 @@ const typeSections = task => {
   );
 };
 
-export default function TicketConversationPage() {
-  const route = useRoute();
-  // Old links (CrmConversation) pass the whole opportunity.
-  const taskId = Number(route?.params?.taskId || 0) || idOf(route?.params?.opportunity) || 0;
-  return <TicketWorkspace taskId={taskId} extra={typeSections} />;
+export default function CrmTicketConversationPage() {
+  return <TicketConversationPage sections={typeSections} />;
 }

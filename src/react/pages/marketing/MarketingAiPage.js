@@ -7,9 +7,9 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet} from 'react-native';
 
-import useToastMessage from '../../hooks/useToastMessage';
-import useChatPalette from '../../components/conversation/useChatPalette';
-import {sendRequestMessage, fetchMessages} from '../../components/conversation/requestApi';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
+import useChatPalette from '@controleonline/ui-tasks/src/react/components/conversation/useChatPalette';
+import {sendRequestMessage, fetchMessages} from '@controleonline/ui-tasks/src/react/components/conversation/requestApi';
 
 import IntegrationStatusPanel from './IntegrationStatusPanel';
 

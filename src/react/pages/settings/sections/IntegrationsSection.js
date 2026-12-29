@@ -5,7 +5,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, Text, TextInput} from 'react-native';
 
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 import {api} from '@controleonline/ui-common/src/api';
 import {
   CIELO_CONFIG_KEY,

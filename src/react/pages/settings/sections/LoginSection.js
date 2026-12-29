@@ -5,7 +5,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {Text, TextInput} from 'react-native';
 
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 import {
   OAUTH_GOOGLE_CLIENT_ID_CONFIG_KEY,
   resolveCompanyGoogleOauthClientId,

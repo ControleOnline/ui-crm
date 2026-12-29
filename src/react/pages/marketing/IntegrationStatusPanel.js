@@ -7,7 +7,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 
 import {api} from '@controleonline/ui-common/src/api';
-import useChatPalette from '../../components/conversation/useChatPalette';
+import useChatPalette from '@controleonline/ui-tasks/src/react/components/conversation/useChatPalette';
 
 const SCOPES = [
   {key: 'analytics', label: 'Google Analytics'},

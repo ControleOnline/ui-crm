@@ -5,7 +5,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {Switch, Text, TextInput, View} from 'react-native';
 
-import useToastMessage from '@controleonline/ui-crm/src/react/hooks/useToastMessage';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
 import {
   isLikelyCronExpression,
   MAINTENANCE_ROUTINES_CONFIG_KEY,

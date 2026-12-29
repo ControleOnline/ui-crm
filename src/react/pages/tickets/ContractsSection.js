@@ -8,12 +8,12 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, Text, TouchableOpacity, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {api} from '@controleonline/ui-common/src/api';
-import useToastMessage from '../../hooks/useToastMessage';
-import {postInteraction} from '../../components/conversation/requestApi';
-import useTicketStyles from './tickets.styles';
+import useToastMessage from '@controleonline/ui-tasks/src/react/hooks/useToastMessage';
+import {postInteraction} from '@controleonline/ui-tasks/src/react/components/conversation/requestApi';
+import useTicketStyles from '@controleonline/ui-tasks/src/react/pages/tickets/tickets.styles';
 
-const {idOf} = require('../mcp/mcpChatUtils');
-const {contractLabel, toItems} = require('./ticketUtils');
+const {idOf} = require('@controleonline/ui-tasks/src/react/pages/mcp/mcpChatUtils');
+const {contractLabel, toItems} = require('@controleonline/ui-tasks/src/react/pages/tickets/ticketUtils');
 
 export default function ContractsSection({task}) {
   const navigation = useNavigation();
