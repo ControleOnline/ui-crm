@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import css from '@controleonline/ui-orders/src/react/css/orders';
 import StateStore from '@controleonline/ui-common/src/react/components/StateStore';
+import tasksSettingsTabs from '@controleonline/ui-tasks/src/react/pages/settings/settingsTabs';
 
 import {
   useGeneralSettingsPalette,
@@ -31,9 +32,6 @@ import MapsSection from './sections/MapsSection';
 import ShopSettingsSection from './sections/shop/ShopSettingsSection';
 import LogSection from './sections/LogSection';
 import MaintenanceSection from './sections/MaintenanceSection';
-import AiDefaultSection from './sections/AiDefaultSection';
-import AiInstructionsSection from './sections/AiInstructionsSection';
-import TicketSettingsSection from './sections/TicketSettingsSection';
 
 const MAIN_COMPANY_ONLY_TABS = new Set(['shop']);
 const TECHNICAL_TABS = new Set(['logs', 'maintenance']);
@@ -102,27 +100,8 @@ const SETTINGS_TABS = [
     stores: ['configs'],
     Component: CrmSection,
   },
-  {
-    key: 'ai',
-    label: 'IA',
-    icon: 'chat',
-    stores: ['configs'],
-    Component: AiDefaultSection,
-  },
-  {
-    key: 'ai-instructions',
-    label: 'Instruções da IA',
-    icon: 'description',
-    stores: ['configs'],
-    Component: AiInstructionsSection,
-  },
-  {
-    key: 'tickets',
-    label: 'Atendimento',
-    icon: 'support-agent',
-    stores: ['configs'],
-    Component: TicketSettingsSection,
-  },
+  // AI and attendance tabs live in ui-tasks.
+  ...tasksSettingsTabs,
   {
     key: 'loyalty',
     label: 'Fidelidade',

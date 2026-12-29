@@ -9,6 +9,7 @@ import {
   buildThemePalette as buildGeneralSettingsPalette,
   useThemePalette as useGeneralSettingsPalette,
 } from '@controleonline/ui-tasks/src/react/styles/themePalette';
+import {settingsSectionStyles} from '@controleonline/ui-tasks/src/react/pages/settings/settings.styles';
 
 export {buildGeneralSettingsPalette, useGeneralSettingsPalette};
 
@@ -87,44 +88,7 @@ export const createGeneralSettingsStyles = palette =>
       marginTop: 10,
       marginBottom: 18,
     },
-    sectionCard: {
-      backgroundColor: palette.cardBackground,
-      borderRadius: 18,
-      borderWidth: 1,
-      borderColor: palette.cardBorder,
-      padding: 18,
-      marginBottom: 18,
-    },
-    sectionHeader: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      marginBottom: 16,
-    },
-    sectionIconWrap: {
-      width: 42,
-      height: 42,
-      borderRadius: 14,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: palette.cardIconBorder,
-      marginRight: 12,
-    },
-    sectionHeaderCopy: {
-      flex: 1,
-    },
-    sectionTitle: {
-      fontSize: 18,
-      fontWeight: '700',
-      color: palette.cardText,
-    },
-    sectionTitleRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    sectionTitleHelp: {
-      marginLeft: 8,
-    },
+    ...settingsSectionStyles(palette),
     sectionDescription: {
       fontSize: 13,
       lineHeight: 18,
@@ -178,11 +142,6 @@ export const createGeneralSettingsStyles = palette =>
       fontSize: 13,
       fontWeight: '700',
       marginLeft: 6,
-    },
-    helperText: {
-      fontSize: 13,
-      color: palette.textSecondary,
-      marginBottom: 14,
     },
     emptyBox: {
       borderRadius: 14,
